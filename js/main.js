@@ -14,3 +14,12 @@
     setInterval(function () { i = (i + 1) % lines.length; sub.innerHTML = lines[i]; }, 4200);
   });
 })();
+/* home consult band: on touch screens (no hover) play the caption highlight sweep when the item scrolls into view,
+   so phones/tablets get the same motion PC gets on hover (owner decision 11/17: same motion on all devices). */
+(function () {
+  if (!window.IntersectionObserver || !matchMedia('(hover: none)').matches) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.closest('.cb-col').classList.add('is-swept'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -20% 0px' });
+    document.querySelectorAll('.consult-band .cb-col').forEach(function (el) { io.observe(el.querySelector('h3')); });
+  });
+})();
