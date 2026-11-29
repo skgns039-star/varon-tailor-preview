@@ -455,8 +455,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
 
 /* 2026-11-23 responsive images: <picture> wrapper adds no box (layout identical to bare <img>) */
 picture{display:contents}
-/* logo sub-line 'BESPOKE' (client logo vector, #vt-bespoke) drawn under the wordmark; overflow keeps header height (client request 11/23) */
-.f-logo .logo-bespoke{margin-bottom:29px}
+/* logo sub-line 'BESPOKE' (client logo vector, #vt-bespoke; glyphs tightened to word spacing, 80% size 11/29) drawn under the wordmark; overflow keeps header height (client request 11/23) */
+.f-logo .logo-bespoke{margin-bottom:27px}
 /* about: MASTER TAILOR 박종오 (leaflet p01 panel, client request 11/23) */
 .about-master figure{align-self:flex-start}
 .about-master figure img{height:auto;aspect-ratio:1360/848}
