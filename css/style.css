@@ -518,3 +518,19 @@ picture{display:contents}
 @media (max-width:768px){.cb-visual{margin-bottom:-72px;margin-top:64px}}
 @media (max-width:767px){.cb-visual{--cb-h:min(calc(100vw*857/1080),calc(90vh - var(--cb-ft,0px)));--cb-h:round(down,min(calc(100vw*857/1080),calc(90svh - var(--cb-ft,0px))),1px)}}
 @media (prefers-reduced-motion:reduce){.cb-visual-fix{position:absolute;bottom:0;height:100%}}
+
+/* 2026-11-30 home 'VARON TAILOR Collection' slider only (.col-grid): 15 model cuts · hover = side view crossfade ·
+   hover lift / press-in motion · click = that cell's 4s clip loops in place (click again or another cell = stop → front) */
+.col-grid .thumb-box{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.col-grid .thumb-box:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}}
+.col-grid .thumb-box:active{transform:translateY(-1px) scale(.98);box-shadow:0 4px 10px rgba(0,0,0,.12);transition-duration:.16s}
+.col-grid [data-m-card] .thumb-box.is-side [data-m-card-back]{opacity:1}
+.col-grid [data-m-card] .thumb-box.is-playing [data-m-card-back]{opacity:0}
+.col-grid .col-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 14%,#000 86%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 14%,#000 86%,transparent 92%);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.col-grid .thumb-box.is-playing .col-vid.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.col-grid .thumb-box,.col-grid [data-m-card] [data-m-card-back],.col-grid .col-vid{transition:none!important}.col-grid .thumb-box:hover,.col-grid .thumb-box:active{transform:none;box-shadow:none}}
+/* 2026-11-30 consult band photo on touch screens (phones·tablets, iOS WebKit incl. Chrome): position:fixed inside clip-path is unreliable
+   there and the tall mobile footer squeezed the photo into a strip. Same effect, done with sticky: the photo block sticks to the bottom
+   of the screen under the band content (white, above it) and is uncovered as the page scrolls; photo height = its own ratio (≤767) / 16:9. */
+@media (hover:none){.cb-visual{--cb-h:min(56.25vw,90vh);--cb-h:round(down,min(56.25vw,90svh),1px);position:sticky;bottom:0;z-index:0;clip-path:none}.cb-visual-fix{position:absolute;inset:0;height:auto}.consult-band .cb-inner{position:relative;z-index:1;background:#fff;border-image:linear-gradient(#fff,#fff) 0 fill / 0 / 0 100vw}}
+@media (hover:none) and (max-width:767px){.cb-visual{--cb-h:min(calc(100vw*857/1080),90vh);--cb-h:round(down,min(calc(100vw*857/1080),90svh),1px)}}
