@@ -19,7 +19,7 @@
     body.classList.remove('lk-lock'); body.style.top = '';
     window.scrollTo({ top: pos, behavior: 'instant' }); btn.focus({ preventScroll: true });
     var done = function () { if (!li.classList.contains('open')) cont.hidden = true; };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done(); else setTimeout(done, 600);
+    setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 600);
   }
   board.addEventListener('click', function (e) { var b = e.target.closest('.lk-open'); if (b) open(b); });
   close.addEventListener('click', shut);

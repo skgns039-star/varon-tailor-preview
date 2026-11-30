@@ -27,5 +27,5 @@ body.lk-lock{position:fixed;width:100%}
 @media (max-width:900px){.lk-board{padding:10px 30px}.lk-title .subject{padding:0 50px}.lk-txt{width:50%}}
 @media (max-width:600px){.lk-board{padding:10px 20px}.lk-board .lk-intro{padding:16px 0 30px}.lk-title .subject{padding:0 30px}.lk-txt{width:80%}
   .lk-img{grid-template-columns:repeat(2,1fr)}.lk-list .lk-head{padding-bottom:15px}.lk-title{font-size:12px;line-height:18px}.lk-title .date{display:none}}
-@media (prefers-reduced-motion:reduce){.lk-cont{transition:none}}
+@media (prefers-reduced-motion:reduce){.lk-cont{transform:none;opacity:0;transition:opacity .2s linear}.lk-rec.open .lk-cont{opacity:1}}
 .lk-cont:focus{outline:none}
