@@ -498,3 +498,6 @@ picture{display:contents}
   .consult-band.cb-ready .cb-col:nth-child(n){transition-delay:0s}
   .cb-links a{transition:color .2s linear}
 }
+/* 2026-11-30 대표님 "하던섹션 바론테일러 로고가 금색말고 검정으로": consult-band logo only → #111 (same as the band title).
+   The client SVG is one flat fill, so brightness(0) gives solid black and invert(.067) lifts it to rgb(17,17,17); shape, size, position unchanged. */
+.consult-band .cb-logo{filter:brightness(0) invert(.067)}
