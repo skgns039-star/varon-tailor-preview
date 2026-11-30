@@ -520,15 +520,24 @@ picture{display:contents}
 @media (prefers-reduced-motion:reduce){.cb-visual-fix{position:absolute;bottom:0;height:100%}}
 
 /* 2026-11-30 home 'VARON TAILOR Collection' slider only (.col-grid): 15 model cuts · hover = side view crossfade ·
-   hover lift / press-in motion · click = that cell's 4s clip loops in place (click again or another cell = stop → front) */
+   hover lift / press-in motion · click/tap = popup that loops the cell's 4s clip (see popup below) */
 .col-grid .thumb-box{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
 @media (hover:hover){.col-grid .thumb-box:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}}
 .col-grid .thumb-box:active{transform:translateY(-1px) scale(.98);box-shadow:0 4px 10px rgba(0,0,0,.12);transition-duration:.16s}
 .col-grid [data-m-card] .thumb-box.is-side [data-m-card-back]{opacity:1}
-.col-grid [data-m-card] .thumb-box.is-playing [data-m-card-back]{opacity:0}
-.col-grid .col-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 14%,#000 86%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 14%,#000 86%,transparent 92%);opacity:0;pointer-events:none;transition:opacity .3s ease}
-.col-grid .thumb-box.is-playing .col-vid.is-on{opacity:1}
-@media (prefers-reduced-motion:reduce){.col-grid .thumb-box,.col-grid [data-m-card] [data-m-card-back],.col-grid .col-vid{transition:none!important}.col-grid .thumb-box:hover,.col-grid .thumb-box:active{transform:none;box-shadow:none}}
+.col-grid .thumb-box.is-out{visibility:hidden}
+/* popup (owner 16:2x): the cell grows from its place to the middle of the screen and loops its clip */
+.col-pop{position:fixed;inset:0;z-index:1000;cursor:zoom-out;-webkit-tap-highlight-color:transparent}
+.col-pop[hidden]{display:none}
+.col-pop-bg{position:absolute;inset:0;background:rgba(17,17,17,.88)}
+.col-pop-stage{position:fixed;margin:0;overflow:hidden;background:#eee;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.col-pop-img,.col-pop-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.col-pop-vid{opacity:0;transition:opacity .25s ease}.col-pop-vid.is-on{opacity:1}
+.col-pop-x{position:absolute;top:14px;right:14px;z-index:2;width:48px;height:48px;border:0;border-radius:50%;background:rgba(17,17,17,.55);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.col-pop-x svg{width:28px;height:28px;stroke:#efebe3;stroke-width:1.2;fill:none}
+.col-pop-x:focus-visible{outline:2px solid #efebe3;outline-offset:2px}
+html.col-pop-open,html.col-pop-open body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.col-grid .thumb-box,.col-grid [data-m-card] [data-m-card-back],.col-pop-vid{transition:none!important}.col-grid .thumb-box:hover,.col-grid .thumb-box:active{transform:none;box-shadow:none}}
 /* 2026-11-30 consult band photo on touch screens (phones·tablets, iOS WebKit incl. Chrome): position:fixed inside clip-path is unreliable
    there and the tall mobile footer squeezed the photo into a strip. Same effect, done with sticky: the photo block sticks to the bottom
    of the screen under the band content (white, above it) and is uncovered as the page scrolls; photo height = its own ratio (≤767) / 16:9. */
