@@ -29,3 +29,16 @@ body.lk-lock{position:fixed;width:100%}
   .lk-img{grid-template-columns:repeat(2,1fr)}.lk-list .lk-head{padding-bottom:15px}.lk-title{font-size:12px;line-height:18px}.lk-title .date{display:none}}
 @media (prefers-reduced-motion:reduce){.lk-cont{transform:none;opacity:0;transition:opacity .2s linear}.lk-rec.open .lk-cont{opacity:1}}
 .lk-cont:focus{outline:none}
+/* 2026-11-30 대표님 "루쏘쏘 룩북 페이지처럼 … 히어로 섹션 … 하단섹션 이미지고정": lussoso.com/lookbook 실측
+   히어로 = 머리말 아래 전체 폭 사진 한 장(움직임 없음, PC 2560:1193 · ≤600 900:692 비율),
+   하단 = .last-visual: 사진이 화면에 고정되고 페이지만 올라가 아래부터 드러남(PC 56.25vw = 16:9, ≤768 85vw),
+   폰은 루쏘쏘처럼 position:fixed 사진을 맨 뒤(z-index:-1)에 두고 위 내용(흰 바탕)이 덮는 방식. 사진은 바론 착장 새 컷. */
+main.layout-contents{background:#fff}
+.lk-hero{margin:0}
+.lk-hero img{display:block;width:100%;height:auto;aspect-ratio:2560/1193;object-fit:cover;object-position:50% 20%}
+@media (max-width:600px){.lk-hero img{aspect-ratio:900/692;object-position:50% 20%}}
+.lk-last{--lk-h:min(56.25vw,calc(100vh - var(--lk-ft,0px)));position:relative;height:var(--lk-h)}
+.lk-last-fix{position:fixed;left:0;right:0;bottom:var(--lk-ft,0px);height:var(--lk-h);z-index:-1;pointer-events:none}
+.lk-last-fix img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media (max-width:768px){.lk-last{--lk-h:min(85vw,calc(100vh - var(--lk-ft,0px)))}.lk-last-fix img{object-position:50% 15%}}
+@media (prefers-reduced-motion:reduce){.lk-last-fix{position:absolute;bottom:0;height:100%}}

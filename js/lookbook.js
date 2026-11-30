@@ -25,3 +25,9 @@
   close.addEventListener('click', shut);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
+/* bottom pinned photo (lussoso .last-visual): keep the fixed photo box just above the footer (footer height → --lk-ft) */
+(function () {
+  var v = document.querySelector('.lk-last'), f = document.querySelector('footer'); if (!v || !f) return;
+  var set = function () { v.style.setProperty('--lk-ft', f.offsetHeight + 'px'); };
+  set(); window.addEventListener('resize', set); if (window.ResizeObserver) new ResizeObserver(set).observe(f);
+})();
