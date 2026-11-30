@@ -473,97 +473,73 @@ picture{display:contents}
 .about-master .mt-career li span:first-child{font-variant-numeric:tabular-nums;color:#6b6b6b}
 @media (max-width:1200px){.about-master{gap:8vw;margin-top:120px}.about-master h2{font-size:calc(var(--fs-l)*1.2)}.about-master .mt-career li{grid-template-columns:4.6em 1fr}}
 
-/* ===== 2026-11-30 HOME ONLY (html.pg-home) — benchmarked on client reference lussoso.com: structure, rhythm, motion, colour.
-   대표님: "메인페이지만 바꿔달라" · "색상도 바꾸도록" · "반응형도 패치" · facts unchanged (text, links, photos, store order).
-   Every rule below is scoped to .pg-home so the other 24 pages stay exactly as before. Measurements: n2j-sian projects/varon_lussoso_bench_20261130. */
-/* colour roles from lussoso.com computed styles (obs/ref_colors.json) — change home colours here only */
-html.pg-home{--c-bg:#fff;--c-ink:#111;--c-text2:#323232;--c-mute:#6d6d6d;--c-line:#111;--c-line-l:#d5d5d5;--c-fill:#ececec;--c-sweep:#f1f1f1;--c-btn:#111;--c-btn-fg:#fff;--m-header-fg:var(--c-ink)}
-.pg-home body{color:var(--c-ink);background:var(--c-bg)}
-/* header: white bar that stays on screen (ref .site-header.fixed, bg #fff, transform .3s) */
-.pg-home [data-m-header]{background:var(--c-bg)}
+/* 2026-11-30 home benchmarked on client reference lussoso.com (대표님 "레퍼런스 루까소 벤치마킹 … 모션이랑 전부다").
+   Structure/rhythm/motion values only (measured: obs/ref_details.json in n2j-sian projects/varon_lussoso_bench_20261130). No lussoso text/images/code.
+   Kept: Varon video, photos, copy, colors, links, store order (순천 first). */
+:root{--lx-sweep:#efebe3}
+/* header: solid white bar that stays on screen (ref .site-header.fixed, bg #fff, transform .3s) — home only */
+.pg-home [data-m-header]{background:#fff}
 .pg-home.m-scroll-down:not(.m-menu-open) [data-m-header]{transform:none;opacity:1;visibility:visible}
-/* PC nav: numbered items + left→right highlight sweep (ref .nav__link::before scaleX 0→1, origin left, .2s) */
-.pg-home #p-header .prd_cate{counter-reset:lxn}
-.pg-home #p-header .cate_li:not(.cate-logo)>a{counter-increment:lxn;background:linear-gradient(var(--c-sweep),var(--c-sweep)) 0 0/0 100% no-repeat;transition:background-size .2s ease}
-.pg-home #p-header .cate_li:not(.cate-logo)>a::before{content:counter(lxn);margin-right:.55em;font-size:.72em;vertical-align:.18em}
-.pg-home #p-header .cate_li:not(.cate-logo)>a:hover{background-size:100% 100%}
-html.pg-home.m-header-invert #p-header .cate_li>a{background-image:none}
-/* edge labels: fixed at both screen edges, rise 80px once the page scrolls (ref .hero-side: 12px column, translateY −80, .5s) */
-.pg-home .hero-side{position:fixed;top:50%;z-index:90;writing-mode:vertical-rl;font-size:11px;letter-spacing:.32em;line-height:1;color:#fff;mix-blend-mode:difference;pointer-events:none;transform:translateY(-50%);transition:transform .5s ease}
-.pg-home .hero-side--l{left:3px;transform:translateY(-50%) rotate(180deg)}.pg-home .hero-side--r{right:3px}
-.pg-home.lx-scrolled .hero-side--l{transform:translateY(calc(-50% - 80px)) rotate(180deg)}
-.pg-home.lx-scrolled .hero-side--r{transform:translateY(calc(-50% - 80px))}
-/* hero: inset 16:9 film under the bar (ref 1181×664 = 82vw, 16:9 — no crop) */
+/* nav: numbered items + left-to-right highlight sweep (ref .nav__link::before scaleX 0→1, origin left, .2s) — all pages */
+#p-header .prd_cate{counter-reset:lxn}
+#p-header .cate_li:not(.cate-logo)>a{counter-increment:lxn;background:linear-gradient(var(--lx-sweep),var(--lx-sweep)) 0 0/0 100% no-repeat;transition:background-size .2s ease}
+#p-header .cate_li:not(.cate-logo)>a::before{content:counter(lxn);margin-right:.55em;font-size:.72em;vertical-align:.18em}
+#p-header .cate_li:not(.cate-logo)>a:hover{background-size:100% 100%}
+html.m-header-invert #p-header .cate_li>a{background-image:none}
+/* footer links: same sweep .2s (ref .footer-info a::before) — all pages */
+footer .accordion-content a{background:linear-gradient(#e2ddd2,#e2ddd2) 0 0/0 100% no-repeat;transition:background-size .2s ease}
+footer .accordion-content a:hover{background-size:100% 100%}
+/* edge labels: fixed at both screen edges, rise 80px once the page scrolls (ref .hero-side: 12px column at x≈2.5, top 370/900, translateY −80, transform .5s) */
+.hero-side{position:fixed;top:50%;z-index:90;writing-mode:vertical-rl;font-size:11px;letter-spacing:.32em;line-height:1;color:#fff;mix-blend-mode:difference;pointer-events:none;transform:translateY(-50%);transition:transform .5s ease}
+.hero-side--l{left:3px;transform:translateY(-50%) rotate(180deg)}.hero-side--r{right:3px}
+html.lx-scrolled .hero-side--l{transform:translateY(calc(-50% - 80px)) rotate(180deg)}
+html.lx-scrolled .hero-side--r{transform:translateY(calc(-50% - 80px))}
+/* hero: inset 16:9 film under the bar (ref hero image 1181×664 = 82vw, centred, 16:9 — no crop) */
 .pg-home .hero{height:auto;overflow:visible;padding-top:var(--m-header-h)}
 .pg-home .hero .img-box{flex:none;width:82vw;margin:0 auto}
-.pg-home .hero figure{background:var(--c-bg)}
-.pg-home .hero video,.pg-home .hero .hero-video{background:var(--c-fill)}
+.pg-home .hero figure{background:#fff}
 .pg-home .hero-shade{background:linear-gradient(rgba(0,0,0,0) 60%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.5))}
 .pg-home .hero .sub{top:calc(82vw*9/16*.915);font-size:18px;line-height:24px}
-/* intro line under the film (ref 13px paragraph under the hero, same left edge; 14px here for readability) */
-.pg-home .main-bnr-wrap>a.collection-band{aspect-ratio:auto;width:82vw;margin:0 auto;padding:16px 0 56px;text-align:left;text-transform:uppercase;color:var(--c-ink)}
-.pg-home .collection-band b{display:inline;font-size:14px;font-weight:500;line-height:1.7;letter-spacing:.14em}
+/* intro line under the film (ref 13px paragraph under the hero, same left edge) */
+.pg-home .main-bnr-wrap>a.collection-band{aspect-ratio:auto;width:82vw;margin:0 auto;padding:16px 0 56px;text-align:left;text-transform:uppercase}
+.pg-home .collection-band b{display:inline;font-size:13px;font-weight:500;line-height:1.7;letter-spacing:.14em}
 .pg-home .collection-band b::after{content:"  ·  "}
-.pg-home .collection-band span{display:inline;margin:0;font-size:14px;line-height:1.7;letter-spacing:.06em;color:var(--c-text2)}
+.pg-home .collection-band span{display:inline;margin:0;font-size:13px;line-height:1.7;letter-spacing:.06em;color:#323232}
 .pg-home .collection-band span br{display:none}
-.pg-home .prd-slide-wrap .nav svg{stroke:var(--c-ink)}
-/* two-up photos: 10px gutter, caption under the photo, sweep .4s (ref .banner2__grid gap 10, caption 13px, ::before .4s). Photos keep 2:3 (full-body). */
-.pg-home .lx-grid{gap:10px;padding-top:10px}
-.pg-home .lx-grid>a{flex-direction:column}
-.pg-home .lx-grid .img-box{flex:none}
-.pg-home .lx-grid figure{aspect-ratio:2/3}
-.pg-home .lx-grid figcaption,.pg-home .lx-link figcaption{position:static;padding:12px 0 6px;color:var(--c-ink);text-align:center;line-height:1}
-.pg-home .lx-grid figcaption h1,.pg-home .lx-link figcaption h1{display:inline;margin:0;padding:1px 2px;font-size:14px;font-weight:400;letter-spacing:.14em;background:linear-gradient(var(--c-sweep),var(--c-sweep)) 0 0/0 100% no-repeat;transition:background-size .4s ease}
-.pg-home .lx-grid figcaption small,.pg-home .lx-link figcaption small{margin-left:.9em;font-size:12px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;color:var(--c-mute)}
+/* two-up photos: 10px gutter, caption UNDER the photo, small, sweep on hover .4s (ref .banner2__grid gap 10, caption 13px, ::before .4s).
+   Varon photos keep their 2:3 shape (full-body looks; ref tiles are 0.93 but cropping would cut heads/feet). */
+.lx-grid{gap:10px;padding-top:10px}
+.lx-grid>a{flex-direction:column}
+.lx-grid .img-box{flex:none}
+.lx-grid figure{aspect-ratio:2/3}
+.pg-home .lx-grid figcaption,.pg-home .lx-link figcaption{position:static;padding:10px 0 4px;color:#111;text-align:center;line-height:1}
+.pg-home .lx-grid figcaption h1,.pg-home .lx-link figcaption h1{display:inline;margin:0;padding:1px 2px;font-size:13px;font-weight:400;letter-spacing:.14em;background:linear-gradient(var(--lx-sweep),var(--lx-sweep)) 0 0/0 100% no-repeat;transition:background-size .4s ease}
+.pg-home .lx-grid figcaption small,.pg-home .lx-link figcaption small{margin-left:.9em;font-size:11px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;color:#888}
 .pg-home .lx-grid a:hover figcaption h1,.pg-home .lx-link a:hover figcaption h1,.pg-home .is-swept figcaption h1{background-size:100% 100%}
-/* about: centred inset picture + caption (ref .image-link 922/1440 = 64vw, caption .2s) */
+/* about: centred inset picture + caption below (ref .image-link: 922px of 1440 = 64vw, caption .2s sweep) */
 .pg-home .lx-link{padding:120px 0 100px}
 .pg-home .lx-link>a{flex:none;flex-direction:column;width:64vw;margin:0 auto}
 .pg-home .lx-link figcaption h1{transition-duration:.2s}
-/* consult band → light like ref CONNECT (white, #111 text, 1px dark rule, outline button). Client logo image keeps its own colour. */
-.pg-home .consult-band{background:var(--c-bg);color:var(--c-ink);border-top:1px solid var(--c-line-l)}
-.pg-home .cb-title{color:var(--c-ink)}
-.pg-home .cb-ko{color:var(--c-mute)}
-.pg-home .cb-more{color:var(--c-text2);background-image:linear-gradient(var(--c-ink),var(--c-ink))}
-.pg-home .cb-more:hover,.pg-home .cb-more:focus-visible{color:var(--c-ink)}
-.pg-home .cb-rule{background:var(--c-line)}
-.pg-home .cb-num{color:var(--c-mute)}
-.pg-home .cb-media{background:var(--c-fill)}
-.pg-home .cb-body h3 span::before{background:var(--c-ink)}
-.pg-home .cb-body p{color:var(--c-text2);font-size:14px}
-.pg-home .btn.cb-btn{color:var(--c-ink);border-color:var(--c-line);min-height:44px}
-.pg-home .btn.cb-btn:hover{background:var(--c-btn);color:var(--c-btn-fg);border-color:var(--c-btn)}
-.pg-home .cb-links a{color:var(--c-text2);text-decoration-color:var(--c-line-l)}
-.pg-home .cb-links a:hover,.pg-home .cb-links a:focus-visible{color:var(--c-ink)}
-/* last visual: fixed-photo reveal (ref .last-visual 810px@1440, background-attachment fixed); clip-path + fixed child so iPhone matches */
-.pg-home .lx-last{position:relative;height:56.25vw;clip-path:inset(0)}
-.pg-home .lx-last-fix{position:fixed;inset:0;z-index:-1}
-.pg-home .lx-last-fix img{width:100%;height:100%;object-fit:cover}
-.pg-home main.is-home{position:relative;z-index:0}
-/* footer on home: white with #323232 text (ref .footer-info), link sweep .2s */
-.pg-home footer{background:var(--c-bg);color:var(--c-text2);border-top:1px solid var(--c-line-l)}
-.pg-home footer h2{color:var(--c-ink)}
-.pg-home footer .accordion-content a{background:linear-gradient(var(--c-sweep),var(--c-sweep)) 0 0/0 100% no-repeat;transition:background-size .2s ease}
-.pg-home footer .accordion-content a:hover{background-size:100% 100%}
+/* last visual: fixed-background reveal at the end of the page (ref .last-visual 810px@1440, background-attachment fixed).
+   clip-path + position:fixed child so iPhone (no fixed backgrounds) shows the same reveal. */
+.lx-last{position:relative;height:56.25vw;clip-path:inset(0)}
+.lx-last-fix{position:fixed;inset:0;z-index:-1}
+.lx-last-fix img{width:100%;height:100%;object-fit:cover}
+main.is-home{position:relative;z-index:0}
 @media (max-width:1200px){
   .pg-home .hero .img-box{width:100%}
   .pg-home .main-bnr-wrap>a.collection-band{width:auto;margin:0;padding:14px 24px 44px}
   .pg-home .collection-band b{display:block}.pg-home .collection-band b::after{content:none}
+  .lx-grid{gap:10px}
   .pg-home .lx-link{padding:80px 0 70px}
   .pg-home .lx-link>a{width:calc(100% - 48px)}
-  .pg-home .lx-last{height:max(85vw,332px)}
-  /* touch targets ≥44px on phones/tablets */
-  .pg-home footer .accordion-content a{display:inline-flex;align-items:center;min-height:44px}
-  .pg-home .lx-grid figcaption,.pg-home .lx-link figcaption{padding:14px 0 12px}
-  .pg-home #m-header .Logo a{display:flex;align-items:center;min-height:44px}
-  .pg-home #menu-open{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-12px}
-  .pg-home .cb-body h3 a{padding:13px 0;margin:-13px 0}
-  .pg-home .footer-accordion h2{padding:12px 0;margin:-12px 0}.pg-home .footer-accordion .chev{top:14px}
+  .lx-last{height:max(85vw,332px)}
 }
 @media (hover:none){.pg-home .lx-grid a:hover figcaption h1,.pg-home .lx-link a:hover figcaption h1{background-size:0 100%}.pg-home .is-swept figcaption h1{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){
-  .pg-home #p-header .cate_li:not(.cate-logo)>a,.pg-home footer .accordion-content a,.pg-home .lx-grid figcaption h1,.pg-home .lx-link figcaption h1{background-image:none;transition:background-color .2s linear}
-  .pg-home #p-header .cate_li:not(.cate-logo)>a:hover,.pg-home footer .accordion-content a:hover,.pg-home .lx-grid a:hover figcaption h1,.pg-home .lx-link a:hover figcaption h1,.pg-home .is-swept figcaption h1{background-color:var(--c-sweep)}
-  .pg-home .hero-side{transition:opacity .2s linear}
-  .pg-home.lx-scrolled .hero-side--l{transform:translateY(-50%) rotate(180deg)}.pg-home.lx-scrolled .hero-side--r{transform:translateY(-50%)}
+  #p-header .cate_li:not(.cate-logo)>a,footer .accordion-content a,.pg-home .lx-grid figcaption h1,.pg-home .lx-link figcaption h1{background-image:none;transition:background-color .2s linear}
+  #p-header .cate_li:not(.cate-logo)>a:hover,.pg-home .lx-grid a:hover figcaption h1,.pg-home .lx-link a:hover figcaption h1,.pg-home .is-swept figcaption h1{background-color:var(--lx-sweep)}
+  footer .accordion-content a:hover{background-color:#e2ddd2}
+  .hero-side{transition:opacity .2s linear}
+  html.lx-scrolled .hero-side--l{transform:translateY(-50%) rotate(180deg)}html.lx-scrolled .hero-side--r{transform:translateY(-50%)}
 }
