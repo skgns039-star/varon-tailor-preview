@@ -456,6 +456,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
 /* 2026-11-23 bespoke hero = owner portrait photo (998x1498): PC wide slot frames face+tape, <=1200 shows face to scissors */
 .img-full.bespoke img{object-position:50% 15%}
 @media (max-width:1200px){.img-full.bespoke figure{aspect-ratio:4/5}.img-full.bespoke img{object-position:50% 40%}}
+/* 2026-11-30 대표님: PC는 대표님 사진을 그대로 둔 16:9 확장본(드리미나 무료 확장 + 원본 덮기 + 업스케일) 전체를 보여 줌. ≤1200은 위 그대로 */
+@media (min-width:1201px){.img-full.bespoke figure{aspect-ratio:16/9}.img-full.bespoke img{object-position:50% 50%}}
 
 /* 2026-11-23 responsive images: <picture> wrapper adds no box (layout identical to bare <img>) */
 picture{display:contents}
