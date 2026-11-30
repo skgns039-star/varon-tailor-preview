@@ -472,3 +472,10 @@ picture{display:contents}
 .about-master .mt-career li{display:grid;grid-template-columns:5.5em 1fr;gap:0 12px;padding:10px 0;border-top:1px solid #e2e2e2;font-size:var(--fs-m);line-height:1.5}
 .about-master .mt-career li span:first-child{font-variant-numeric:tabular-nums;color:#6b6b6b}
 @media (max-width:1200px){.about-master{gap:8vw;margin-top:120px}.about-master h2{font-size:calc(var(--fs-l)*1.2)}.about-master .mt-career li{grid-template-columns:4.6em 1fr}}
+
+/* hero: full-screen film (owner 11/30 "영상도 꽉차게") — fills the first screen on every width, crop with cover */
+.hero{position:relative}
+.hero .hero-video,.hero video,.hero-still,.hero-still img{width:100%;height:100vh;height:100svh;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
+.hero-shade{height:100vh;height:100svh;aspect-ratio:auto}
+.hero .sub{top:auto;bottom:7svh;transform:none}
+@media (max-width:1200px){.hero .hero-video,.hero video,.hero-still,.hero-still img,.hero-shade{aspect-ratio:auto;height:100svh}}
