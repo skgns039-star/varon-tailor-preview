@@ -175,7 +175,7 @@ def build():
 <section class="section-pad"><h1 style="margin-bottom:6.5px">PROCESS</h1><div class="process-wrap"><ul>{li(0)}{li(1)}{li(2)}</ul><ul>{li(3)}{li(4)}</ul></div></section></div>"""
     page("bespoke.html", f"Bespoke | {BR}", bespoke)
 
-    items = [("mtm-item-1", "Jacket"), ("mtm-item-2", "Trouser"), ("mtm-item-3", "Over Coat")]
+    items = [("mtm-item-1", "Jacket"), ("mtm-item-2", "Trouser"), ("mtm-item-3", "Vest")]
     mtm = f"""<div id="mtm">
 <section class="mtm-1"><figure>{img('mtm-hero-1', '')}</figure><figure>{img('mtm-hero-2', '')}</figure></section>
 <section class="txt-row"><figcaption style="max-width:none"><h1>M.T.M</h1><h1>Made to Measure</h1><p>일정이 촉박하거나 매장 방문이 어려운 분을 위해 M.T.M을 준비했습니다. 바론테일러가 쌓아 온 체형 기록과 기본 패턴 위에서<br>고객님의 치수만 정확히 옮겨 짧은 기간 안에 한 벌을 완성합니다.</p></figcaption></section>
