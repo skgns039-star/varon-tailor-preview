@@ -510,7 +510,9 @@ picture{display:contents}
 .cb-visual-fix{position:fixed;left:0;right:0;bottom:var(--cb-ft,0px);height:var(--cb-h);pointer-events:none}
 /* the ref block is the last thing on its page; ours has the footer below, so the fixed photo box sits on top of the footer height (--cb-ft, main.js)
    and is as tall as the block → at the end of the page the whole photo sits exactly in the block, as on the ref (ref: block 810 of a 900 screen = 90%) */
-.cb-visual-fix img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.cb-visual-fix img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+/* 11/30 대표님 "매장이 잘보이는 이미지로": photo = 광주점 외관 전체(facade-01), phones keep the entrance/sign side in view */
+@media (max-width:767px){.cb-visual-fix img{object-position:72% 58%}}
 /* ref uses contain inside a full screen; our box is shorter (footer below), so cover keeps the photo full-width like the ref (no side bars) */
 @media (max-width:1200px){.cb-visual{margin-bottom:-80px;margin-top:80px}}
 @media (max-width:768px){.cb-visual{margin-bottom:-72px;margin-top:64px}}

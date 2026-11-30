@@ -146,8 +146,7 @@ def build():
     home = f"""<div class="main-layout-contents-wrap">
 <div class="main-bnr-wrap hero header-white" data-m-header-white><a href="wedding.html"><div class="img-box"><figure data-m-video>
  <video class="m-pc-only" autoplay muted loop playsinline poster="{ppc}" {f'src="{vpc}"' if vpc else ''}></video>
- <video class="m-mo-only" autoplay muted loop playsinline poster="{pmo}" {f'src="{vmo}"' if vmo else ''}></video>
- <p class="sub" data-lines="{lines}"></p></figure></div></a></div>
+ <video class="m-mo-only" autoplay muted loop playsinline poster="{pmo}" {f'src="{vmo}"' if vmo else ''}></video></figure></div></a></div>
 <div class="main-bnr-wrap header-white" data-m-header-white><a href="wedding.html" class="collection-band"><b>{BR} Collection</b><span>Tailored to the line of your shoulders, cut and finished by hand in our own workroom.<br>Made for the day you will remember.</span></a></div>
 <div class="prd-slide-wrap" data-m-slider-wrap><div class="swiper" data-m-slider="free"><ul class="swiper-wrapper prdList-slide">{slides}</ul></div>
  <button class="nav prev" data-m-prev aria-label="이전">{ARROW_L}</button><button class="nav next" data-m-next aria-label="다음">{ARROW_R}</button></div>
