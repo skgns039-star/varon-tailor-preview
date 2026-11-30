@@ -23,15 +23,3 @@
     document.querySelectorAll('.consult-band .cb-col').forEach(function (el) { io.observe(el.querySelector('h3')); });
   });
 })();
-/* 2026-11-30 lussoso benchmark: edge labels rise once scrolled (class on <html>); touch screens play the caption sweep on view */
-(function () {
-  var html = document.documentElement;
-  if (!html.classList.contains('pg-home')) return;
-  var t = function () { html.classList.toggle('lx-scrolled', scrollY > 40); };
-  addEventListener('scroll', t, { passive: true }); t();
-  if (!window.IntersectionObserver || !matchMedia('(hover: none)').matches) return;
-  document.addEventListener('DOMContentLoaded', function () {
-    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.closest('a').classList.add('is-swept'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -20% 0px' });
-    document.querySelectorAll('.lx-grid figcaption, .lx-link figcaption').forEach(function (el) { io.observe(el); });
-  });
-})();
