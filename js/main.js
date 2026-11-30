@@ -23,3 +23,11 @@
     document.querySelectorAll('.consult-band .cb-col').forEach(function (el) { io.observe(el.querySelector('h3')); });
   });
 })();
+/* 2026-11-30 consult band only: entry motion trigger (rule draws, head + items rise in; see style.css) */
+(function () {
+  var b = document.querySelector('.consult-band');
+  if (!b || !window.IntersectionObserver) return;
+  b.classList.add('cb-ready');
+  var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { b.classList.add('cb-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+  io.observe(b);
+})();
