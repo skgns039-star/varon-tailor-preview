@@ -501,3 +501,18 @@ picture{display:contents}
 /* 2026-11-30 대표님 "하던섹션 바론테일러 로고가 금색말고 검정으로": consult-band logo only → #111 (same as the band title).
    The client SVG is one flat fill, so brightness(0) gives solid black and invert(.067) lifts it to rgb(17,17,17); shape, size, position unchanged. */
 .consult-band .cb-logo{filter:brightness(0) invert(.067)}
+/* 2026-11-30 대표님 "하단섹션 스크롤시 섹션이미지 멈춤에 내려오는모션 … 동일하게": consult band only.
+   Measured on lussoso.com .last-visual (pin5/ref_lastvisual*.json): image is fixed to the screen (background-attachment:fixed on PC,
+   position:fixed ::before on phones), size contain, anchored bottom-centre (50% 100%); the page scrolls while the image stays still, so the
+   block is revealed from the top down. Height rounded to whole px so the footer below does not shift by a sub-pixel. Block height = 810px at 1440 (56.25vw); on phones = the image's own height.
+   Here: clip-path keeps a position:fixed image inside this block (works on iPhone, where fixed backgrounds are ignored). Varon photo, no ref image. */
+.cb-visual{--cb-h:min(56.25vw,calc(90vh - var(--cb-ft,0px)));--cb-h:round(down,min(56.25vw,calc(90svh - var(--cb-ft,0px))),1px);position:relative;height:var(--cb-h);margin-bottom:-100px;margin-top:100px;clip-path:inset(0)}
+.cb-visual-fix{position:fixed;left:0;right:0;bottom:var(--cb-ft,0px);height:var(--cb-h);pointer-events:none}
+/* the ref block is the last thing on its page; ours has the footer below, so the fixed photo box sits on top of the footer height (--cb-ft, main.js)
+   and is as tall as the block → at the end of the page the whole photo sits exactly in the block, as on the ref (ref: block 810 of a 900 screen = 90%) */
+.cb-visual-fix img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* ref uses contain inside a full screen; our box is shorter (footer below), so cover keeps the photo full-width like the ref (no side bars) */
+@media (max-width:1200px){.cb-visual{margin-bottom:-80px;margin-top:80px}}
+@media (max-width:768px){.cb-visual{margin-bottom:-72px;margin-top:64px}}
+@media (max-width:767px){.cb-visual{--cb-h:min(calc(100vw*857/1080),calc(90vh - var(--cb-ft,0px)));--cb-h:round(down,min(calc(100vw*857/1080),calc(90svh - var(--cb-ft,0px))),1px)}}
+@media (prefers-reduced-motion:reduce){.cb-visual-fix{position:absolute;bottom:0;height:100%}}

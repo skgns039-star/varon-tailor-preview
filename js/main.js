@@ -31,3 +31,11 @@
   var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { b.classList.add('cb-in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
   io.observe(b);
 })();
+/* consult band pinned photo: keep the fixed photo box above the footer (footer height → --cb-ft) */
+(function () {
+  var v = document.querySelector('.cb-visual'), f = document.querySelector('footer');
+  if (!v || !f) return;
+  var set = function () { v.style.setProperty('--cb-ft', f.offsetHeight + 'px'); };
+  set(); addEventListener('resize', set);
+  if (window.ResizeObserver) new ResizeObserver(set).observe(f);
+})();
