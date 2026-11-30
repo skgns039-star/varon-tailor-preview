@@ -228,7 +228,7 @@ def build():
 
     arc = [("AT HOME", "Aug, 2026", "가장 특별한 날에도, 평소의 나처럼 편하게 입는 예복."), ("WHITE TIE", "Jun, 2026", "흰 셔츠와 보타이, 단정함이 가장 잘 보이는 조합."),
            ("IVORY DAY", "Apr, 2026", "봄 예식을 위한 아이보리 더블 수트."), ("HER SUIT", "Mar, 2026", "어깨선을 살린 여성 테일러드 재킷."), ("QUIET BLACK", "Jan, 2026", "장식 없이 실루엣으로 말하는 블랙 수트.")]
-    ac = "".join(f'<li class="item"><a class="thumb-box" href="archive.html">{img(f"arc-{i+1:02d}", t)}</a><div class="text-info"><div class="name">{t}</div><div class="when">{d}</div><p class="desc">{x}</p></div></li>' for i, (t, d, x) in enumerate(arc))
+    ac = "".join(f'<li class="item"><a class="thumb-box" href="detail.html">{img(f"arc-{i+1:02d}", t)}</a><div class="text-info"><div class="name">{t}</div><div class="when">{d}</div><p class="desc">{x}</p></div></li>' for i, (t, d, x) in enumerate(arc))
     page("archive.html", f"Archive | {BR}", f'<div class="archive"><div class="prd-list-wrap"><ul class="prdList">{ac}</ul></div></div>')
     page("lookbook.html", f"Lookbook | {BR}", '<div class="archive"><div class="prd-list-wrap"><ul class="prdList"></ul></div></div>')
 

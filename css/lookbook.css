@@ -1,0 +1,31 @@
+/* lookbook only (대표님 11/30 "루쏘쏘 룩북처럼"): lussoso.com/lookbook/list.html 실측값 그대로 — 번호·제목·장면 목록,
+   제목을 누르면 아래에서 시트가 올라와(0.6s cubic-bezier(.7,0,.3,1)) 글 + 사진 4열(≤600 2열, 간격 10px). 사진·문구는 바론 기존 룩북 것만. */
+.lk-board{max-width:1400px;margin:0 auto;padding:100px 50px}
+.lk-board .lk-intro{padding:0 0 60px}
+.lk-list li{padding:15px 0 5px}
+.lk-list .lk-head{border-bottom:1px solid #000;padding-bottom:30px}
+.lk-title{display:flex;justify-content:space-between;text-align:left;font-size:14px;line-height:21px;color:#323232}
+.lk-title p{margin:0;font-size:inherit;line-height:inherit;color:inherit}
+.lk-title .number{min-width:20px}
+.lk-title .date{min-width:fit-content}
+.lk-title .subject{width:100%;padding:0 100px}
+.lk-open{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.lk-open:hover{background:#f1f1f1}
+.lk-open:focus-visible,.lk-close:focus-visible{outline:1px solid #323232;outline-offset:2px}
+.lk-cont{box-sizing:border-box;padding:0 20px;position:fixed;bottom:0;left:0;width:100%;height:calc(100% - 30px);background:#fff;
+  box-shadow:0 -4px 10px rgba(0,0,0,.24),0 -2px 5px rgba(0,0,0,.10);z-index:2000;overflow-y:auto;overscroll-behavior:contain;
+  transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.3,1)}
+.lk-rec.open .lk-cont{transform:translateY(0)}
+.lk-cont,.lk-cont p{font-size:12px;line-height:18px;color:#404040}
+.lk-txt{width:30%;margin:60px auto;text-align:center}
+.lk-txt .title{margin-bottom:20px}
+.lk-img{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start;padding-bottom:20px}
+.lk-img picture,.lk-img img{display:block;width:100%;height:auto}
+.lk-close{font-family:inherit;position:fixed;top:40px;right:30px;z-index:2001;padding:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:12px;font-weight:300;cursor:pointer}
+.lk-close[hidden]{display:none}
+body.lk-lock{position:fixed;width:100%}
+@media (max-width:900px){.lk-board{padding:10px 30px}.lk-title .subject{padding:0 50px}.lk-txt{width:50%}}
+@media (max-width:600px){.lk-board{padding:10px 20px}.lk-board .lk-intro{padding:16px 0 30px}.lk-title .subject{padding:0 30px}.lk-txt{width:80%}
+  .lk-img{grid-template-columns:repeat(2,1fr)}.lk-list .lk-head{padding-bottom:15px}.lk-title{font-size:12px;line-height:18px}.lk-title .date{display:none}}
+@media (prefers-reduced-motion:reduce){.lk-cont{transition:none}}
+.lk-cont:focus{outline:none}
