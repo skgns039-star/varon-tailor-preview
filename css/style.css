@@ -558,4 +558,5 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
   p,.prd-head .prd-desc p,.faq p,.faq li,.boardRead .content,.boardRead .content p,.lk-intro p,.ct-lead,.about-master .mt-now,.about-master .mt-career li{font-size:14px;line-height:1.75}
   p{text-wrap:pretty}
   .archive .desc{font-size:13px;line-height:1.6}
+  .prd-head .prd-desc p br{display:none} /* PC용 문장 중간 줄바꿈('잰/뒤')은 휴대폰에서 빼고 단어 단위로 흐르게 */
 }
