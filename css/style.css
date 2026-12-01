@@ -545,3 +545,17 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
    of the screen under the band content (white, above it) and is uncovered as the page scrolls; photo height = its own ratio (≤767) / 16:9. */
 @media (hover:none){.cb-visual{--cb-h:min(56.25vw,90vh);--cb-h:round(down,min(56.25vw,90svh),1px);position:sticky;bottom:0;z-index:0;clip-path:none}.cb-visual-fix{position:absolute;inset:0;height:auto}.consult-band .cb-inner{position:relative;z-index:1;background:#fff;border-image:linear-gradient(#fff,#fff) 0 fill / 0 / 0 100vw}}
 @media (hover:none) and (max-width:767px){.cb-visual{--cb-h:min(calc(100vw*857/1080),90vh);--cb-h:round(down,min(calc(100vw*857/1080),90svh),1px)}}
+
+/* 2026-12-01 고객 단톡방 요청(12/01 11:00까지) ─────────────────────────────
+   ① 아카이브 설명문(WHITE TIE 등 5개 전부): 제목·날짜 바로 아래로 붙이고(26px 띄움 → 6px, 제목과 같은 왼쪽 줄),
+      글씨는 제목보다 작게, 한국어 단어가 줄 끝에서 쪼개지지 않게("조/합." 방지). */
+.archive .desc{margin:6px 13px 0;font-size:calc(var(--fs)*.87);line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+/* ② 휴대폰(≤767px)만: "전반적으로 모바일에서 글씨 크기가 크고 … 띄어쓰기와 뚝 끊기는 느낌 없이" + ABOUT 본문 '읽기불편'.
+      LUSSOSO 휴대폰 실측(12/01, 393px): 본문 12~13px · 줄간격 1.65 · word-break:keep-all.
+      우리 본문 17.9px → 14px(한글 300 굵기라 루쏘소보다 1px 크게), 줄간격 1.75, 단어 단위 줄바꿈. PC·태블릿은 그대로. */
+@media (max-width:767px){
+  body{word-break:keep-all;overflow-wrap:break-word}
+  p,.prd-head .prd-desc p,.faq p,.faq li,.boardRead .content,.boardRead .content p,.lk-intro p,.ct-lead,.about-master .mt-now,.about-master .mt-career li{font-size:14px;line-height:1.75}
+  p{text-wrap:pretty}
+  .archive .desc{font-size:13px;line-height:1.6}
+}

@@ -66,7 +66,9 @@ ARROW_R = '<svg viewBox="0 0 24 24"><path d="M2 12h20M16 6l6 6-6 6"/></svg>'
 
 MENU = [
     ("cate-logo", "index.html", None, [("About", "about.html"), ("Bespoke", "bespoke.html"), ("M.T.M", "mtm.html")]),
-    ("", "wedding.html", "WEDDING LINE", []),
+    ("", "shop-men.html", "WEDDING LINE", []),
+    ("", "shop-business.html", "SUIT LINE", []),   # 2026-12-01 고객 "웨딩라인, suit라인으로 구분"
+    ("", "shop-women.html", "WOMEN LINE", []),
     ("", "archive.html", "ARCHIVE", []),
     ("", "#none", "COMMUNITY", [("Review", "review.html"), ("Lookbook", "lookbook.html"), ("Instagram", INSTA), ("Reservation", KAKAO)]),
     ("", "stores.html", "STORE", []),
