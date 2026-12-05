@@ -42,7 +42,7 @@
 /* 2026-11-30 home collection slider only (.col-grid). Owner 16:2x: click/tap a cell = it pops out of its place to the middle of the
    screen (dark backdrop, ~0.4s grow) showing that outfit's front photo (client 12/01: no clip); outside click · X · Esc · tapping again
    = it shrinks back into its cell and the front photo returns. One at a time. Every card with a front photo opens.
-   Reduced motion = opens/closes at once. Touch screens: press motion via :active, side view once when the cell reaches mid-screen.
+   Reduced motion = opens/closes at once. Touch screens: 1st tap = side view, 2nd tap = popup (client 12/05); cards face front otherwise.
    A drag of the slider never counts as a click. */
 (function () {
   var g = document.querySelector('.col-grid'); if (!g) return;
@@ -87,7 +87,7 @@
     pop.setAttribute('aria-label', a.getAttribute('aria-label') || '');
     pop.hidden = false; document.documentElement.classList.add('col-pop-open');
     if (window.Motion && Motion.lenis) Motion.lenis.stop();
-    var r = a.getBoundingClientRect(); a.classList.add('is-out');
+    var r = a.getBoundingClientRect(); a.classList.add('is-out'); unside();
     anim(r, target(), true, function () { busy = false; pop.querySelector('.col-pop-x').focus({ preventScroll: true }); });
   }
   function close() {
@@ -105,7 +105,12 @@
     a.addEventListener('touchstart', function (e) { var t = e.touches[0]; tap = { x: t.clientX, y: t.clientY, t: Date.now() }; }, { passive: true });
     a.addEventListener('touchend', function (e) {
       if (!tap) return; var t = e.changedTouches[0];
-      if (Math.abs(t.clientX - tap.x) < 10 && Math.abs(t.clientY - tap.y) < 10 && Date.now() - tap.t < 600) { e.preventDefault(); skip = Date.now(); open(a); }
+      if (Math.abs(t.clientX - tap.x) < 10 && Math.abs(t.clientY - tap.y) < 10 && Date.now() - tap.t < 600) {
+        e.preventDefault(); skip = Date.now();
+        /* client 12/05: 1st touch = side view, 2nd touch on the same card = front photo pops out */
+        if (a.querySelector('[data-m-card-back]') && !a.classList.contains('is-side')) { unside(); a.classList.add('is-side'); }
+        else open(a);
+      }
       tap = null;
     });
     a.addEventListener('click', function (e) {
@@ -114,13 +119,7 @@
       open(a);
     });
   });
-  if (!window.IntersectionObserver || !matchMedia('(hover: none)').matches) return;
-  var io = new IntersectionObserver(function (en) {
-    en.forEach(function (e) {
-      if (!e.isIntersecting) return; var a = e.target; io.unobserve(a);
-      if (!a.querySelector('[data-m-card-back]') || a === cur) return;
-      a.classList.add('is-side'); setTimeout(function () { a.classList.remove('is-side'); }, 1400);
-    });
-  }, { rootMargin: '-40% -30% -40% -30%', threshold: 0 });
-  thumbs.forEach(function (a) { io.observe(a); });
+  function unside() { thumbs.forEach(function (x) { x.classList.remove('is-side'); }); }
+  /* client 12/05: cards always face front (no auto side flash); touching outside the cards turns a side view back to front */
+  document.addEventListener('touchstart', function (e) { if (!e.target.closest || !e.target.closest('.col-grid [data-m-card-thumb]')) unside(); }, { passive: true });
 })();
