@@ -40,8 +40,8 @@
   if (window.ResizeObserver) new ResizeObserver(set).observe(f);
 })();
 /* 2026-11-30 home collection slider only (.col-grid). Owner 16:2x: click/tap a cell = it pops out of its place to the middle of the
-   screen (dark backdrop, ~0.4s grow) and loops that outfit's 4s clip muted inside the popup; outside click · X · Esc · tapping again
-   = it shrinks back into its cell and the front photo returns. One at a time. Empty data-col-video = nothing happens.
+   screen (dark backdrop, ~0.4s grow) showing that outfit's front photo (client 12/01: no clip); outside click · X · Esc · tapping again
+   = it shrinks back into its cell and the front photo returns. One at a time. Every card with a front photo opens.
    Reduced motion = opens/closes at once. Touch screens: press motion via :active, side view once when the cell reaches mid-screen.
    A drag of the slider never counts as a click. */
 (function () {
@@ -66,9 +66,9 @@
       if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Tab') { e.preventDefault(); pop.querySelector('.col-pop-x').focus(); }
     });
   }
-  function target() {   /* 9:16, no crop: PC ≤85% of screen height · phone ≈ full width */
+  function target() {   /* 2:3 = the front photo, no crop: PC ≤85% of screen height · phone ≈ full width */
     var vw = innerWidth, vh = innerHeight, small = vw < 768;
-    var w = Math.min(small ? vw - 16 : vw * 0.9, (small ? vh * 0.92 : vh * 0.85) * 9 / 16), h = w * 16 / 9;
+    var w = Math.min(small ? vw - 16 : vw * 0.9, (small ? vh * 0.92 : vh * 0.85) * 2 / 3), h = w * 3 / 2;
     return { left: (vw - w) / 2, top: (vh - h) / 2, width: w, height: h };
   }
   function box(r) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; }
@@ -80,15 +80,14 @@
     a.onfinish = done;
   }
   function open(a) {
-    var s = a.getAttribute('data-col-video'), f = a.querySelector('picture img'); if (!s || !f || busy || cur) return;
+    var f = a.querySelector('picture img'); if (!f || busy || cur) return;   /* client 12/01: front photo only, no clip */
     if (!pop) build(); busy = true; cur = a;
-    img.src = f.currentSrc || f.src; img.alt = '';
+    var big = (f.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0];
+    img.src = big || f.currentSrc || f.src; img.alt = '';
     pop.setAttribute('aria-label', a.getAttribute('aria-label') || '');
-    vid.classList.remove('is-on'); vid.poster = a.getAttribute('data-col-poster') || ''; if (vid.getAttribute('src') !== s) vid.src = s;
     pop.hidden = false; document.documentElement.classList.add('col-pop-open');
     if (window.Motion && Motion.lenis) Motion.lenis.stop();
     var r = a.getBoundingClientRect(); a.classList.add('is-out');
-    try { vid.currentTime = 0; } catch (e) {} var p = vid.play(); if (p && p.catch) p.catch(function () {});
     anim(r, target(), true, function () { busy = false; pop.querySelector('.col-pop-x').focus({ preventScroll: true }); });
   }
   function close() {
