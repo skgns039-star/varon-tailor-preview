@@ -68,7 +68,7 @@ MENU = [
     ("cate-logo", "index.html", None, [("About", "about.html"), ("M.T.M", "mtm.html")]),  # 12/07 client: Bespoke removed from menus (page file kept)
     ("", "shop-men.html", "WEDDING LINE", []),
     ("", "shop-business.html", "SUIT LINE", []),   # 2026-12-01 고객 "웨딩라인, suit라인으로 구분"
-    ("", "shop-women.html", "WOMEN LINE", []),
+    # ("", "shop-women.html", "WOMEN LINE", []),  # 12/07 15:26 client: WOMEN LINE out of the menus (page file kept; the one women's look is in SUIT LINE)
     # ("", "archive.html", "ARCHIVE", []),  # 12/07 client: Archive removed from menus (page file kept)
     ("", "#none", "COMMUNITY", [("Review", "review.html"), ("Lookbook", "lookbook.html"), ("Instagram", INSTA), ("Reservation", KAKAO)]),
     ("", "stores.html", "STORE", []),
@@ -226,7 +226,7 @@ def build():
         page(fn, f"{title} | {BR}", body)
     tabs = [("WEDDING LINE", "shop-men.html"), ("BUSINESS LINE", "shop-women.html")]  # 12/07 client: BESPOKE tab removed everywhere
     listing("shop-men.html", "MEN", "바론테일러의 남성 수트는 모두 매장에서 치수를 잰 뒤 제작합니다.<br>예식 날의 턱시도부터 출근길 수트까지<br>한 사람의 체형에 맞춰 한 벌씩 만듭니다.", tabs, "WEDDING LINE", range(1, 20))
-    listing("shop-women.html", "WOMEN", "여성 테일러드 재킷과 셋업, 혼주 정장을 맞춤으로 제작합니다.<br>어깨와 허리선을 몸에 맞게 다시 그려<br>입는 순간 자세가 달라지는 옷을 만듭니다.", [("WOMEN LINE", "shop-women.html")], "WOMEN LINE",  # 12/07 대표님 "우먼라인만 보이게" [11, 6, 13, 16, 17, 20])
+    listing("shop-women.html", "WOMEN", "여성 테일러드 재킷과 셋업, 혼주 정장을 맞춤으로 제작합니다.<br>어깨와 허리선을 몸에 맞게 다시 그려<br>입는 순간 자세가 달라지는 옷을 만듭니다.", [("WOMEN LINE", "shop-women.html")], "WOMEN LINE", [11, 6, 13, 16, 17, 20])  # 12/07 대표님 "우먼라인만 보이게"
     listing("shop-bespoke.html", f"{BR} BESPOKE", "재단부터 마무리까지 손으로 완성하는 비스포크 라인입니다.<br>상담 예약 후 매장에서 원단과 디자인을 함께 고릅니다.", tabs, "BESPOKE", [])
 
     arc = [("AT HOME", "Aug, 2026", "가장 특별한 날에도, 평소의 나처럼 편하게 입는 예복."), ("WHITE TIE", "Jun, 2026", "흰 셔츠와 보타이, 단정함이 가장 잘 보이는 조합."),
