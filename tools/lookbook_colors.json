@@ -23,6 +23,12 @@
      "label": "Navy · #1F2A44",
      "slug": "color-charcoal-three-piece-wedding-suit-navy",
      "file_no": 35
+    },
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_brown/05_final/front.png",
+     "label": "Brown · #5A4032",
+     "slug": "color-charcoal-three-piece-wedding-suit-brown",
+     "file_no": 36
     }
    ]
   },
@@ -42,6 +48,12 @@
      "label": "Black · #1C1C1E",
      "slug": "color-navy-three-piece-suit-black",
      "file_no": 32
+    },
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_charcoal/05_final/front.png",
+     "label": "Charcoal · #3A3D42",
+     "slug": "color-navy-three-piece-suit-charcoal",
+     "file_no": 37
     }
    ]
   },
@@ -61,6 +73,31 @@
      "label": "Black · #1C1C1E",
      "slug": "color-taupe-brown-three-piece-suit-black",
      "file_no": 34
+    },
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_navy/05_final/front.png",
+     "label": "Navy · #1F2A44",
+     "slug": "color-taupe-brown-three-piece-suit-navy",
+     "file_no": 38
+    }
+   ]
+  },
+  {
+   "no": 19,
+   "title": "그레이 스트라이프 3피스 · 보타이",
+   "scene": "AI 모델 착용",
+   "original": {
+    "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/src/11_greystripe_front.png",
+    "label": "Grey Stripe · 기본 색",
+    "slug": "color-grey-stripe-three-piece-bow-tie-grey",
+    "file_no": 39
+   },
+   "variants": [
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_brown/05_final/front.png",
+     "label": "Brown Stripe · #5A4032",
+     "slug": "color-grey-stripe-three-piece-bow-tie-brown",
+     "file_no": 40
     }
    ]
   }
