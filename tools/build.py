@@ -65,11 +65,11 @@ ARROW_L = '<svg viewBox="0 0 24 24"><path d="M22 12H2M8 6l-6 6 6 6"/></svg>'
 ARROW_R = '<svg viewBox="0 0 24 24"><path d="M2 12h20M16 6l6 6-6 6"/></svg>'
 
 MENU = [
-    ("cate-logo", "index.html", None, [("About", "about.html"), ("Bespoke", "bespoke.html"), ("M.T.M", "mtm.html")]),
+    ("cate-logo", "index.html", None, [("About", "about.html"), ("M.T.M", "mtm.html")]),  # 12/07 client: Bespoke removed from menus (page file kept)
     ("", "shop-men.html", "WEDDING LINE", []),
     ("", "shop-business.html", "SUIT LINE", []),   # 2026-12-01 고객 "웨딩라인, suit라인으로 구분"
     ("", "shop-women.html", "WOMEN LINE", []),
-    ("", "archive.html", "ARCHIVE", []),
+    # ("", "archive.html", "ARCHIVE", []),  # 12/07 client: Archive removed from menus (page file kept)
     ("", "#none", "COMMUNITY", [("Review", "review.html"), ("Lookbook", "lookbook.html"), ("Instagram", INSTA), ("Reservation", KAKAO)]),
     ("", "stores.html", "STORE", []),
 ]
@@ -133,10 +133,10 @@ def card(i, name=True):
     t = f'<div class="text-info"><div class="name">{PRODUCTS[i-1]}</div></div>' if name else ""
     return f'<a class="thumb-box" data-m-card-thumb href="detail.html">{img(f"prd-{n}-front", PRODUCTS[i-1])}<span class="thumb-back" data-m-card-back>{img(f"prd-{n}-back", "")}</span></a>{t}'
 
-def bnr_pair(men_href, women_href):
+def bnr_pair(men_href, women_href=None):
     def one(sid, h, label, href):
         return f'<a href="{href}"><div class="img-box"><figure>{img(sid, label)}</figure></div><figcaption><h1>{label}</h1><small>Discover Looks</small></figcaption></a>'
-    return one("home-men", "", "MEN", men_href) + one("home-women", "", "WOMEN", women_href)
+    return one("home-men", "", "MEN", men_href) + (one("home-women", "", "WOMEN", women_href) if women_href else "")
 
 # ---------------- pages ----------------
 def build():
@@ -152,7 +152,7 @@ def build():
 <div class="main-bnr-wrap header-white" data-m-header-white><a href="wedding.html" class="collection-band"><b>{BR} Collection</b><span>Tailored to the line of your shoulders, cut and finished by hand in our own workroom.<br>Made for the day you will remember.</span></a></div>
 <div class="prd-slide-wrap" data-m-slider-wrap><div class="swiper" data-m-slider="free"><ul class="swiper-wrapper prdList-slide">{slides}</ul></div>
  <button class="nav prev" data-m-prev aria-label="이전">{ARROW_L}</button><button class="nav next" data-m-next aria-label="다음">{ARROW_R}</button></div>
-<div class="main-bnr-wrap row header-white" data-m-header-white>{bnr_pair('shop-men.html', 'shop-women.html')}</div>
+<div class="main-bnr-wrap row row-one header-white" data-m-header-white>{bnr_pair('shop-men.html')}</div>
 <div class="main-bnr-wrap header-white about-bnr" data-m-header-white><a href="about.html"><div class="img-box"><figure style="aspect-ratio:4320/2979">{img('home-about', 'ABOUT US')}</figure></div><figcaption><h1>ABOUT US</h1><small>View More</small></figcaption></a></div>
 </div>"""
     page("index.html", f"{BR} | 예복·비즈니스 맞춤정장", home, "no-top is-home", True, btt=False)
@@ -224,8 +224,8 @@ def build():
         else:  # reference empty category: description line only, no title/tabs/message
             body = f"""<div class="prd-head"><div class="prd-desc" style="margin-top:52px"><p>{title}</p></div></div><div class="middle-cate"></div><div class="prd-list-wrap"></div>"""
         page(fn, f"{title} | {BR}", body)
-    tabs = [("WEDDING LINE", "shop-men.html"), ("BUSINESS LINE", "shop-women.html"), ("BESPOKE", "shop-bespoke.html")]
-    listing("shop-men.html", "MEN", "바론테일러의 남성 수트는 모두 매장에서 치수를 잰 뒤 제작합니다.<br>예식 날의 턱시도부터 출근길 수트까지<br>한 사람의 체형에 맞춰 한 벌씩 만듭니다.", [t for t in tabs if t[0] != "BESPOKE"], "WEDDING LINE", range(1, 20))  # 12/07 client: no BESPOKE tab on the wedding page
+    tabs = [("WEDDING LINE", "shop-men.html"), ("BUSINESS LINE", "shop-women.html")]  # 12/07 client: BESPOKE tab removed everywhere
+    listing("shop-men.html", "MEN", "바론테일러의 남성 수트는 모두 매장에서 치수를 잰 뒤 제작합니다.<br>예식 날의 턱시도부터 출근길 수트까지<br>한 사람의 체형에 맞춰 한 벌씩 만듭니다.", tabs, "WEDDING LINE", range(1, 20))
     listing("shop-women.html", "WOMEN", "여성 테일러드 재킷과 셋업, 혼주 정장을 맞춤으로 제작합니다.<br>어깨와 허리선을 몸에 맞게 다시 그려<br>입는 순간 자세가 달라지는 옷을 만듭니다.", tabs, "BUSINESS LINE", [11, 6, 13, 16, 17, 20])
     listing("shop-bespoke.html", f"{BR} BESPOKE", "재단부터 마무리까지 손으로 완성하는 비스포크 라인입니다.<br>상담 예약 후 매장에서 원단과 디자인을 함께 고릅니다.", tabs, "BESPOKE", [])
 

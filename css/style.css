@@ -590,3 +590,5 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .txt-row .intro-copy h1.ic-sub{margin-bottom:0}
 .intro-copy .ic-body{margin-top:16px;max-width:680px}
 .intro-copy .ic-body p+p{margin-top:1em} /* 문단 사이 한 줄 높이 → 휴대폰에서도 문단이 붙어 보이지 않게 */
+/* 2026-12-07 고객 13시 카톡 "메인 아랫쪽 여성복 라인 … 사진이 하나밖에 없어서": 메인 MEN·WOMEN 두 칸 중 WOMEN 칸을 뺌 → PC에서 MEN 칸은 예전 크기(가로 반)로 가운데. 휴대폰은 원래대로 한 줄 전체 폭. */
+@media (min-width:1201px){.main-bnr-wrap.row.row-one{justify-content:center}.main-bnr-wrap.row.row-one>a{flex:0 0 50%}}
