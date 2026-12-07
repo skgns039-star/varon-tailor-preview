@@ -225,7 +225,7 @@ def build():
             body = f"""<div class="prd-head"><div class="prd-desc" style="margin-top:52px"><p>{title}</p></div></div><div class="middle-cate"></div><div class="prd-list-wrap"></div>"""
         page(fn, f"{title} | {BR}", body)
     tabs = [("WEDDING LINE", "shop-men.html"), ("BUSINESS LINE", "shop-women.html"), ("BESPOKE", "shop-bespoke.html")]
-    listing("shop-men.html", "MEN", "바론테일러의 남성 수트는 모두 매장에서 치수를 잰 뒤 제작합니다.<br>예식 날의 턱시도부터 출근길 수트까지<br>한 사람의 체형에 맞춰 한 벌씩 만듭니다.", tabs, "WEDDING LINE", range(1, 20))
+    listing("shop-men.html", "MEN", "바론테일러의 남성 수트는 모두 매장에서 치수를 잰 뒤 제작합니다.<br>예식 날의 턱시도부터 출근길 수트까지<br>한 사람의 체형에 맞춰 한 벌씩 만듭니다.", [t for t in tabs if t[0] != "BESPOKE"], "WEDDING LINE", range(1, 20))  # 12/07 client: no BESPOKE tab on the wedding page
     listing("shop-women.html", "WOMEN", "여성 테일러드 재킷과 셋업, 혼주 정장을 맞춤으로 제작합니다.<br>어깨와 허리선을 몸에 맞게 다시 그려<br>입는 순간 자세가 달라지는 옷을 만듭니다.", tabs, "BUSINESS LINE", [11, 6, 13, 16, 17, 20])
     listing("shop-bespoke.html", f"{BR} BESPOKE", "재단부터 마무리까지 손으로 완성하는 비스포크 라인입니다.<br>상담 예약 후 매장에서 원단과 디자인을 함께 고릅니다.", tabs, "BESPOKE", [])
 
