@@ -560,3 +560,20 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
   .archive .desc{font-size:13px;line-height:1.6}
   .prd-head .prd-desc p br{display:none} /* PC용 문장 중간 줄바꿈('잰/뒤')은 휴대폰에서 빼고 단어 단위로 흐르게 */
 }
+
+/* 2026-12-07 고객 단톡방: 모델 사진 클릭 → 상세(detail.html) 소개글을 고객 문구로 바꾸고, 글씨체·크기는 아카이브 카드(AT HOME / Aug, 2026 / 설명문)와 같게.
+   제목 = .archive .name(VT Cond 400 · PC var(--fs-l) · ≤1200 var(--fs) · 줄간격 1.5) · 소제목·VARON 줄 = .archive .when(300 · var(--fs) · #aaa)
+   · 가격·본문 = .archive .desc(300 · var(--fs)*.87 · 휴대폰 13px · 줄간격 1.6 · #6b6b6b · 단어 단위 줄바꿈). */
+.detail-left .name{font-size:var(--fs-l);font-weight:400;line-height:1.5;margin-bottom:0}
+.detail-info{gap:0}
+.detail-info .dt-sub,.detail-info .dt-brand{color:var(--sub);font-size:var(--fs);font-weight:300;line-height:1.5}
+.detail-info .dt-price,.detail-info .dt-body p{color:#6b6b6b;font-size:calc(var(--fs)*.87);font-weight:300;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.detail-info .dt-price{margin:13px 0 26px}
+.detail-info .dt-body{margin-top:6px}
+.detail-info .dt-body p+p{margin-top:.8em}
+@media (max-width:1200px){.detail-left .name{font-size:var(--fs)}}
+@media (max-width:767px){.detail-info .dt-price,.detail-info .dt-body p{font-size:13px;line-height:1.6}}
+/* 상세 하단 검은 띠의 '방문 예약하기 · 매장 찾기': 흰 상자 → 얇은 흰 테두리·작은 글씨(튀지 않게). 마우스를 올리면 흰 바탕. */
+.dbb-text-inner .btn-wrap{gap:10px;min-width:313px} /* 예전 버튼 줄 폭(150+13+150) 유지 → 위 안내문 줄바꿈·로고 위치 그대로 */
+.dbb-text-inner .btn{width:auto;min-width:112px;padding:11px 18px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:12px;line-height:1;letter-spacing:.08em}
+.dbb-text-inner .btn:hover{background:#fff;color:#000;border-color:#fff}

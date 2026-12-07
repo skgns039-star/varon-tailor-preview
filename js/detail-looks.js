@@ -17,9 +17,7 @@ window.VT_NAMES = ["Black Peak Lapel Tuxedo", "Black Velvet Dinner Jacket", "Cha
   w.replaceChild(pic(L.f), c[0]);
   if (L.s) { if (second) w.replaceChild(pic(L.s), second); else w.appendChild(pic(L.s)); } else if (second) w.removeChild(second);
   [].forEach.call(document.querySelectorAll('picture[data-vt-look]'), function (p) { p.parentNode.replaceChild(pic(L.f).firstChild, p); });
-  /* name = the tapped card's own name; spec line = colour | pieces of that outfit. Price line and other text stay. */
-  var nm = document.querySelector('.detail-left .name'), k = q.get('n'), n = k !== null && k !== '' ? window.VT_NAMES[+k] : null;
-  if (nm && n) { nm.textContent = n; document.title = document.title.replace(/^[^|]*/, n + ' '); }
-  var info = document.querySelector('.detail-left .detail-info p'), br = info && info.querySelector('br');
-  if (br && br.nextSibling && L.t) br.nextSibling.textContent = L.t;
+  /* 12/07 client: on-page text is the fixed BESPOKE SUIT copy for every card (no name/spec swap); only the tab title = the tapped card's name. */
+  var k = q.get('n'), n = k !== null && k !== '' ? window.VT_NAMES[+k] : null;
+  if (n) document.title = document.title.replace(/^[^|]*/, n + ' ');
 })();
