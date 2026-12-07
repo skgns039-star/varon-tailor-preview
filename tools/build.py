@@ -173,7 +173,7 @@ def build():
     def li(i): return f'<li><h4><sup>{i+1}</sup>{steps[i][0]}</h4><p>{steps[i][1]}</p></li>'
     bespoke = f"""<div id="bespoke">
 <section class="img-full bespoke"><figure>{img('bespoke-hero', '')}</figure></section>
-<section class="txt-row"><figcaption><h1>BESPOKE</h1><h1>Full Handmade</h1><p>바론테일러의 비스포크는 재단부터 마무리까지 손으로 완성합니다.<br>한 벌을 만드는 데 필요한 시간을 줄이지 않습니다.</p></figcaption><figure></figure></section>
+<section class="txt-row"><figcaption class="intro-copy"><h1>BESPOKE</h1><h1 class="ic-sub">Full Handmade</h1><div class="ic-body"><p>한 사람을 위한 옷은 한 사람을 이해하는 과정에서 시작됩니다.</p><p>바론테일러의 비스포크는 고객과의 충분한 상담을 통해 체형과 취향, 작은 디테일까지 살피고 한 벌의 옷을 처음부터 새롭게 만들어 갑니다.</p><p>재단부터 봉제, 마무리에 이르기까지 숙련된 장인의 손길로 완성되는 모든 과정에는 정해진 시간을 줄이기보다 완성도를 높이기 위한 정성을 담습니다.</p><p>유행을 따르기보다 오래 입을수록 가치가 깊어지는 옷.</p><p>오직 한 사람을 위해, 처음부터 끝까지 손으로 완성하는 바론테일러의 비스포크입니다.</p></div></figcaption><figure></figure></section>
 <section class="section-pad"><h1 style="margin-bottom:6.5px">PROCESS</h1><div class="process-wrap"><ul>{li(0)}{li(1)}{li(2)}</ul><ul>{li(3)}{li(4)}</ul></div></section></div>"""
     page("bespoke.html", f"Bespoke | {BR}", bespoke)
 
@@ -181,7 +181,7 @@ def build():
     MR = "media/images/real/"
     mtm = f"""<div id="mtm">
 <section class="mtm-1 mtm-photo"><figure><img src="{MR}varon-mtm-01-made-to-measure.jpg" alt="VARON TAILOR MTM Made to Measure" loading="lazy"></figure></section>
-<section class="txt-row"><figcaption style="max-width:none"><h1>M.T.M</h1><h1>Made to Measure</h1><p>일정이 촉박하거나 매장 방문이 어려운 분을 위해 M.T.M을 준비했습니다. 바론테일러가 쌓아 온 체형 기록과 기본 패턴 위에서<br>고객님의 치수만 정확히 옮겨 짧은 기간 안에 한 벌을 완성합니다.</p></figcaption></section>
+<section class="txt-row"><figcaption class="intro-copy" style="max-width:none"><h1>M.T.M</h1><h1 class="ic-sub">Made to Measure</h1><div class="ic-body"><p>좋은 옷을 만드는 방법이 반드시 하나일 필요는 없습니다.</p><p>바론테일러의 M.T.M은 오랜 시간 축적해 온 체형 기록과 기본 패턴을 바탕으로 고객님의 신체 치수를 세심하게 반영하는 제작 방식입니다.</p><p>충분한 상담을 통해 필요한 부분을 정확하게 파악하고, 복잡한 제작 과정은 간결하게 정리하여 보다 효율적인 시간 안에 한 벌의 옷을 완성합니다.</p><p>바쁜 일상 속에서도 나에게 잘 맞는 옷을 경험할 수 있도록.</p><p>간결한 과정 속에서도 핏에 대한 기준은 타협하지 않습니다. 바론테일러의 M.T.M입니다.</p></div></figcaption></section>
 <section class="mtm-3 mtm-photo"><ul><li><figure><img src="{MR}varon-mtm-02-fabric-selection.jpg" alt="VARON TAILOR Fabric Selection" loading="lazy"></figure></li><li><figure><img src="{MR}varon-mtm-03-tailoring.jpg" alt="VARON TAILOR Tailoring" loading="lazy"></figure></li></ul></section></div>"""
     page("mtm.html", f"M.T.M | {BR}", mtm)
 
