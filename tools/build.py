@@ -233,6 +233,7 @@ def build():
            ("IVORY DAY", "Apr, 2026", "봄 예식을 위한 아이보리 더블 수트."), ("HER SUIT", "Mar, 2026", "어깨선을 살린 여성 테일러드 재킷."), ("QUIET BLACK", "Jan, 2026", "장식 없이 실루엣으로 말하는 블랙 수트.")]
     ac = "".join(f'<li class="item"><a class="thumb-box" href="detail.html">{img(f"arc-{i+1:02d}", t)}</a><div class="text-info"><div class="name">{t}</div><div class="when">{d}</div><p class="desc">{x}</p></div></li>' for i, (t, d, x) in enumerate(arc))
     page("archive.html", f"Archive | {BR}", f'<div class="archive"><div class="prd-list-wrap"><ul class="prdList">{ac}</ul></div></div>')
+    # 12/07 lookbook colour options (records 16+, AI model images) live in tools/lookbook_colors.py + tools/lookbook_colors.json
     page("lookbook.html", f"Lookbook | {BR}", '<div class="archive"><div class="prd-list-wrap"><ul class="prdList"></ul></div></div>')
 
     gal = ["prd-11-front", "prd-11-back", "detail-01", "detail-02", "detail-03", "detail-04", "prd-01-front", "prd-01-back", "prd-03-front", "prd-03-back"]

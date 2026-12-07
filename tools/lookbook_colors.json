@@ -1,0 +1,62 @@
+{
+ "note": "AI 모델 착용 이미지 · 컬러 옵션 — 같은 디자인에서 원단 색만 바꿔 보여 드립니다. 위 1~15번 고객 실제 사진과 다른 예시 이미지입니다.",
+ "groups": [
+  {
+   "no": 16,
+   "title": "차콜 3피스 웨딩 수트",
+   "scene": "AI 모델 착용",
+   "original": {
+    "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/src/10_charcoal_front.png",
+    "label": "Charcoal · 기본 색",
+    "slug": "color-charcoal-three-piece-wedding-suit-charcoal",
+    "file_no": 29
+   },
+   "variants": [
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_black/05_final/front.png",
+     "label": "Black · #1C1C1E",
+     "slug": "color-charcoal-three-piece-wedding-suit-black",
+     "file_no": 30
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "title": "네이비 3피스 수트",
+   "scene": "AI 모델 착용",
+   "original": {
+    "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/src/05_navy_front.png",
+    "label": "Navy · 기본 색",
+    "slug": "color-navy-three-piece-suit-navy",
+    "file_no": 31
+   },
+   "variants": [
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_black/05_final/front.png",
+     "label": "Black · #1C1C1E",
+     "slug": "color-navy-three-piece-suit-black",
+     "file_no": 32
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "title": "토프 브라운 3피스 수트",
+   "scene": "AI 모델 착용",
+   "original": {
+    "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/src/06_brown_front.png",
+    "label": "Taupe Brown · 기본 색",
+    "slug": "color-taupe-brown-three-piece-suit-brown",
+    "file_no": 33
+   },
+   "variants": [
+    {
+     "src": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_black/05_final/front.png",
+     "label": "Black · #1C1C1E",
+     "slug": "color-taupe-brown-three-piece-suit-black",
+     "file_no": 34
+    }
+   ]
+  }
+ ]
+}
