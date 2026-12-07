@@ -177,11 +177,12 @@ def build():
 <section class="section-pad"><h1 style="margin-bottom:6.5px">PROCESS</h1><div class="process-wrap"><ul>{li(0)}{li(1)}{li(2)}</ul><ul>{li(3)}{li(4)}</ul></div></section></div>"""
     page("bespoke.html", f"Bespoke | {BR}", bespoke)
 
-    items = [("mtm-item-1", "Jacket"), ("mtm-item-2", "Trouser"), ("mtm-item-3", "Navy Suit")]
+    # 12/07 client: M.T.M photos = the 3 client images only (MTM -> Fabric Selection -> Tailoring); old store photos removed. Live mtm.html uses media/images/real/varon-mtm-0N-* (srcset).
+    MR = "media/images/real/"
     mtm = f"""<div id="mtm">
-<section class="mtm-1"><figure>{img('mtm-hero-1', '')}</figure><figure>{img('mtm-hero-2', '')}</figure></section>
+<section class="mtm-1 mtm-photo"><figure><img src="{MR}varon-mtm-01-made-to-measure.jpg" alt="VARON TAILOR MTM Made to Measure" loading="lazy"></figure></section>
 <section class="txt-row"><figcaption style="max-width:none"><h1>M.T.M</h1><h1>Made to Measure</h1><p>일정이 촉박하거나 매장 방문이 어려운 분을 위해 M.T.M을 준비했습니다. 바론테일러가 쌓아 온 체형 기록과 기본 패턴 위에서<br>고객님의 치수만 정확히 옮겨 짧은 기간 안에 한 벌을 완성합니다.</p></figcaption></section>
-<section class="mtm-3"><ul>{''.join(f'<li><a><figure>{img(s, t)}</figure><figcaption>{t}</figcaption></a></li>' for s, t in items)}</ul></section></div>"""
+<section class="mtm-3 mtm-photo"><ul><li><figure><img src="{MR}varon-mtm-02-fabric-selection.jpg" alt="VARON TAILOR Fabric Selection" loading="lazy"></figure></li><li><figure><img src="{MR}varon-mtm-03-tailoring.jpg" alt="VARON TAILOR Tailoring" loading="lazy"></figure></li></ul></section></div>"""
     page("mtm.html", f"M.T.M | {BR}", mtm)
 
     wedding = f"""<div id="wedding">

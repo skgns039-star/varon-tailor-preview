@@ -577,3 +577,11 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .dbb-text-inner .btn-wrap{gap:10px;min-width:313px} /* 예전 버튼 줄 폭(150+13+150) 유지 → 위 안내문 줄바꿈·로고 위치 그대로 */
 .dbb-text-inner .btn{width:auto;min-width:112px;padding:11px 18px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:12px;line-height:1;letter-spacing:.08em}
 .dbb-text-inner .btn:hover{background:#fff;color:#000;border-color:#fff}
+
+/* 2026-12-07 고객 단톡방(10:09~10:28): M.T.M 사진을 고객이 준 3장(MTM → Fabric Selection → Tailoring)으로 교체.
+   사진 속 글자가 잘리지 않게 원본 비율(2292:1524) 그대로, 자르지 않음. 위 1장은 화면 폭 가득, 아래 2장은 PC 2단 · 1200px 이하 1단. */
+.mtm-photo figure{aspect-ratio:2292/1524}
+.mtm-photo img{width:100%;height:100%;object-fit:contain}
+.mtm-1.mtm-photo figure{flex:1 1 100%}
+.mtm-3.mtm-photo ul{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1200px){.mtm-3.mtm-photo ul{grid-template-columns:1fr}}
