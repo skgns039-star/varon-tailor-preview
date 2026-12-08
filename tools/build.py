@@ -65,7 +65,7 @@ ARROW_L = '<svg viewBox="0 0 24 24"><path d="M22 12H2M8 6l-6 6 6 6"/></svg>'
 ARROW_R = '<svg viewBox="0 0 24 24"><path d="M2 12h20M16 6l6 6-6 6"/></svg>'
 
 MENU = [
-    ("cate-logo", "index.html", None, [("About", "about.html"), ("M.T.M", "mtm.html")]),  # 12/07 client: Bespoke removed from menus (page file kept)
+    ("cate-logo", "index.html", None, [("About", "about.html"), ("Bespoke", "bespoke.html"), ("M.T.M", "mtm.html")]),  # 12/08 client 21:23 "비스포크가 갑자기 빠져있어요": Bespoke menu entry back (BESPOKE tabs stay removed)
     ("", "shop-men.html", "WEDDING LINE", []),
     ("", "shop-business.html", "SUIT LINE", []),   # 2026-12-01 고객 "웨딩라인, suit라인으로 구분"
     # ("", "shop-women.html", "WOMEN LINE", []),  # 12/07 15:26 client: WOMEN LINE out of the menus (page file kept; the one women's look is in SUIT LINE)
@@ -136,7 +136,8 @@ def card(i, name=True):
 def bnr_pair(men_href, women_href=None):
     def one(sid, h, label, href):
         return f'<a href="{href}"><div class="img-box"><figure>{img(sid, label)}</figure></div><figcaption><h1>{label}</h1><small>Discover Looks</small></figcaption></a>'
-    return one("home-men", "", "MEN", men_href) + (one("home-women", "", "WOMEN", women_href) if women_href else "")
+    # 12/08 client "맨 말고 그냥 수트로": home tile alone = SUIT
+    return one("home-men", "", "MEN" if women_href else "SUIT", men_href) + (one("home-women", "", "WOMEN", women_href) if women_href else "")
 
 # ---------------- pages ----------------
 def build():
@@ -236,7 +237,7 @@ def build():
     # 12/07 lookbook colour options (records 16+, AI model images) live in tools/lookbook_colors.py + tools/lookbook_colors.json
     page("lookbook.html", f"Lookbook | {BR}", '<div class="archive"><div class="prd-list-wrap"><ul class="prdList"></ul></div></div>')
 
-    gal = ["prd-11-front", "prd-11-back", "detail-01", "detail-02", "detail-03", "detail-04", "prd-01-front", "prd-01-back", "prd-03-front", "prd-03-back"]
+    gal = ["prd-11-front", "prd-11-back"]  # 12/08 client: detail slider = the tapped look's own photos only (no fabric/button/other looks)
     sl = "".join(f'<div class="swiper-slide">{img(s, "")}</div>' for s in gal)
     detail = f"""<section class="detail-top"><div class="detail-right" data-m-slider-wrap><div class="sticky" data-m-sticky><div class="swiper" data-m-slider="detail"><div class="swiper-wrapper">{sl}</div></div><div class="swiper-pagination" data-m-dots></div>
 <button class="nav prev" data-m-prev aria-label="이전">{ARROW_L}</button><button class="nav next" data-m-next aria-label="다음">{ARROW_R}</button></div></div>

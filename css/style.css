@@ -592,3 +592,9 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .intro-copy .ic-body p+p{margin-top:1em} /* 문단 사이 한 줄 높이 → 휴대폰에서도 문단이 붙어 보이지 않게 */
 /* 2026-12-07 고객 13시 카톡 "메인 아랫쪽 여성복 라인 … 사진이 하나밖에 없어서": 메인 MEN·WOMEN 두 칸 중 WOMEN 칸을 뺌 → PC에서 MEN 칸은 예전 크기(가로 반)로 가운데. 휴대폰은 원래대로 한 줄 전체 폭. */
 @media (min-width:1201px){.main-bnr-wrap.row.row-one{justify-content:center}.main-bnr-wrap.row.row-one>a{flex:0 0 50%}}
+
+/* 2026-12-08 21:28 고객 단톡방 "저 사진들 띄어서 사이에 간격을 만들고 글을 넣어주는건 … 글씨체와 크기는 앞서 말한 크기들로": 메인 SUIT 칸과 ABOUT US 사진 사이에 고객 문장.
+   글씨는 BESPOKE·M.T.M 소개글과 같은 공용 규칙(.txt-row .intro-copy h1 / h1.ic-sub / .ic-body p) 그대로, 여기서는 간격·가운데 정렬만. */
+.quote-band{justify-content:center;padding-top:120px;padding-bottom:120px;text-align:center}
+.quote-band .ic-body{margin-left:auto;margin-right:auto}
+@media (max-width:767px){.quote-band{padding-top:72px;padding-bottom:72px;padding-left:24px;padding-right:24px}}
