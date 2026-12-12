@@ -598,3 +598,20 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .quote-band{justify-content:center;padding-top:120px;padding-bottom:120px;text-align:center}
 .quote-band .ic-body{margin-left:auto;margin-right:auto}
 @media (max-width:767px){.quote-band{padding-top:72px;padding-bottom:72px;padding-left:24px;padding-right:24px}}
+
+/* 2026-12-11 09:15 고객 단톡방 "이벤트 부분에 글들이 겹쳐있어요": 이벤트 목록(event.html) 카드 제목(.text-info)이 포스터 한가운데(top:50%)에 떠서
+   PROMOTION·사진 위에 겹쳤음 → 제목을 포스터 아래 줄로 내림(포스터 비율·글자 크기는 그대로). .collection-article은 event.html에서만 씀. */
+.collection-article{aspect-ratio:auto}
+.collection-article .poster{position:relative;inset:auto;aspect-ratio:720/967}
+.collection-article .text-info{position:static;padding:16px 0 26px}
+
+/* 2026-12-11 09:22 고객 단톡방 "어바웃카테고리에 … 작고 깔끔하게": ABOUT 줄자 재단사 사진 바로 아래 대표 약력.
+   이름 = 소개글 부제 크기(var(--fs)) · 문장 = 소개글 본문(.ic-body p: var(--fs)*.87 · 휴대폰 13px · #6b6b6b · 줄간격 1.6) · 약력 줄은 그보다 작게 12px. */
+.about-2 figure img{height:auto} /* 사진 아래에 글이 붙어도 사진 높이·비율은 그대로(figure img height:100% 늘어남 방지) */
+.ceo-bio{margin-top:22px;max-width:680px}
+.ceo-bio .cb-name{font-size:var(--fs);font-weight:400;line-height:1.5;color:#000}
+.ceo-bio .cb-lead{margin-top:6px;color:#6b6b6b;font-size:calc(var(--fs)*.87);font-weight:300;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.ceo-bio .cb-career{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin-top:12px;color:#6b6b6b;font-size:12px;font-weight:300;line-height:1.6}
+.ceo-bio .cb-career li{display:contents}
+.ceo-bio .cb-career li span:first-child{font-variant-numeric:tabular-nums}
+@media (max-width:767px){.ceo-bio{margin-top:18px}.ceo-bio .cb-lead{font-size:13px;line-height:1.6}}
