@@ -285,7 +285,7 @@ def build():
     ev = ""
     for i, (c, m) in enumerate(posters):
         inner = f'<div class="poster photo">{img("prd-02-front", "")}</div>' if c == "photo" else f'<div class="poster" style="background:{c}"><span class="seal"></span><span class="m">{m}</span><span class="p">PROMOTION</span><span class="e">EVENT</span><span class="tag">{tags[i]}</span></div>'
-        ev += f'<a class="collection-article" href="event-read.html">{inner}<div class="text-info"><h2 style="font-size:13px;font-weight:500">{titles[i]}</h2></div></a>'
+        ev += f'<a class="collection-article" href="event-read.html">{inner}<div class="text-info"><h2>{titles[i]}</h2></div></a>'
     page("event.html", f"Event | {BR}", f'<div class="article-wrap">{ev}</div>', "no-top")
 
     page("cart.html", f"Cart | {BR}", f"""<div class="layout-center"><div class="titleArea"><h2>Cart <span style="font-weight:300">(0)</span></h2></div>

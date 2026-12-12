@@ -604,14 +604,18 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .collection-article{aspect-ratio:auto}
 .collection-article .poster{position:relative;inset:auto;aspect-ratio:720/967}
 .collection-article .text-info{position:static;padding:16px 0 26px}
+.collection-article .text-info h2{font-size:var(--fs-l);font-weight:400;line-height:1.5} /* 12/12 19:24 "통일성있게": 아카이브·상품 목록 카드 제목(.prdList .name)과 같게 */
+@media (max-width:1200px){.collection-article .text-info h2{font-size:var(--fs)}}
 
 /* 2026-12-11 09:22 고객 단톡방 "어바웃카테고리에 … 작고 깔끔하게": ABOUT 줄자 재단사 사진 바로 아래 대표 약력.
-   이름 = 소개글 부제 크기(var(--fs)) · 문장 = 소개글 본문(.ic-body p: var(--fs)*.87 · 휴대폰 13px · #6b6b6b · 줄간격 1.6) · 약력 줄은 그보다 작게 12px. */
+   12/12 19:24 "글씨 크기랑 달라서요! 통일성있게": 이름·문장·약력 모두 같은 페이지 본문(ABOUT 소개글 p · MASTER TAILOR 약력 줄)과 같은 크기·줄간격·색
+   (PC var(--fs-m)=17.94px/1.5 · 767px 이하 14px/1.75). 굵기는 이름만 제목 규칙(h1 500). */
 .about-2 figure img{height:auto} /* 사진 아래에 글이 붙어도 사진 높이·비율은 그대로(figure img height:100% 늘어남 방지) */
 .ceo-bio{margin-top:22px;max-width:680px}
-.ceo-bio .cb-name{font-size:var(--fs);font-weight:400;line-height:1.5;color:#000}
-.ceo-bio .cb-lead{margin-top:6px;color:#6b6b6b;font-size:calc(var(--fs)*.87);font-weight:300;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
-.ceo-bio .cb-career{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin-top:12px;color:#6b6b6b;font-size:12px;font-weight:300;line-height:1.6}
+.ceo-bio .cb-name,.ceo-bio .cb-lead,.ceo-bio .cb-career{color:#000;font-size:var(--fs-m);font-weight:300;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.ceo-bio .cb-name{font-weight:500}
+.ceo-bio .cb-lead{margin-top:6px}
+.ceo-bio .cb-career{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin-top:12px}
 .ceo-bio .cb-career li{display:contents}
 .ceo-bio .cb-career li span:first-child{font-variant-numeric:tabular-nums}
-@media (max-width:767px){.ceo-bio{margin-top:18px}.ceo-bio .cb-lead{font-size:13px;line-height:1.6}}
+@media (max-width:767px){.ceo-bio{margin-top:18px}.ceo-bio .cb-name,.ceo-bio .cb-lead,.ceo-bio .cb-career{font-size:14px;line-height:1.75}}
