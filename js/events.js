@@ -64,15 +64,17 @@
   function home(el, list) {
     var live = list.filter(function (e) { return !e.ended && !e.upcoming && e.home !== false; }).slice(0, 3);
     if (!live.length) { el.hidden = true; return; }
-    el.innerHTML = '<div class="ev-home-head"><h2>Event &amp; Promotion</h2><a class="ev-more" href="event.html">View all</a></div>' + live.map(function (e) {
-      return '<a class="ev-banner" href="' + href(e) + '">' + poster(e, 'wide') + '<span class="ev-cap">[' + esc(e.type) + ' 이벤트] ' + esc(e.title) + (e.sub ? ' · ' + esc(e.sub) : '') + '</span></a>';
+    var pc = matchMedia('(min-width:768px)').matches;
+    el.innerHTML = '<div class="ev-home-head"><h2>Event &amp; Promotion</h2><a class="ev-more" href="event.html">View all</a></div>' + live.map(function (e, i) {
+      /* 어두운 포스터 위에서는 머리글 글자를 흰색으로(사이트 공통 data-m-header-white). PC는 2열이라 메뉴가 걸치는 왼쪽 배너 기준 */
+      return '<a class="ev-banner" href="' + href(e) + '"' + (!e.cover && (!pc || i % 2 === 0) ? ' data-m-header-white' : '') + '>' + poster(e, 'wide') + '<span class="ev-cap">[' + esc(e.type) + ' 이벤트] ' + esc(e.title) + (e.sub ? ' · ' + esc(e.sub) : '') + '</span></a>';
     }).join('');
   }
   function list(el, all) {
     var tabs = [['all', '전체'], ['기간', '기간 이벤트'], ['상시', '상시 이벤트']], cur = (location.hash.slice(1) === 'always' ? '상시' : location.hash.slice(1) === 'period' ? '기간' : 'all');
     function draw() {
       var l = all.filter(function (e) { return cur === 'all' || e.type === cur; });
-      el.innerHTML = '<div class="ev-list-head"><h2>Event &amp; Promotion</h2><div class="ev-tabs" role="tablist">' + tabs.map(function (t) {
+      el.innerHTML = '<div class="ev-list-head"><h2>Event &amp; Promotion</h2>' + (window.VT_EVENTS_NOTE ? '<p class="ev-note">' + esc(window.VT_EVENTS_NOTE) + '</p>' : '') + '<div class="ev-tabs" role="tablist">' + tabs.map(function (t) {
         return '<button type="button" role="tab" aria-selected="' + (t[0] === cur) + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
         (l.length ? '<div class="ev-grid">' + l.map(function (e) {
           return '<a class="ev-card' + (e.ended ? ' is-ended' : '') + '" href="' + href(e) + '">' + poster(e) + (e.ended ? '<span class="ev-end">종료된 이벤트</span>' : '') +
@@ -93,7 +95,7 @@
     var imgs = e.images.length ? e.images : (e.cover ? [e.cover] : []);
     el.innerHTML = '<div class="ev-read"><p class="ev-badge">' + esc(e.type) + ' 이벤트' + (e.ended ? ' · 종료' : '') + '</p><h2>' + esc(e.title) + '</h2><p class="ev-date">' + esc(e.period) + '</p>' +
       '<div class="ev-body">' + (imgs.length ? imgs.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(e.title) + '" loading="lazy">'; }).join('') : poster(e, 'detail')) +
-      (e.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      (e.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + (window.VT_EVENTS_NOTE ? '<p class="ev-note">' + esc(window.VT_EVENTS_NOTE) + '</p>' : '') + '</div>' +
       '<div class="ev-nav"><a class="btn" href="event.html">LIST</a></div><div class="ev-pn">' +
       (prev ? '<a href="' + href(prev) + '"><small>PREV</small>' + esc(prev.title) + '</a>' : '<span></span>') +
       (next ? '<a class="nx" href="' + href(next) + '"><small>NEXT</small>' + esc(next.title) + '</a>' : '<span></span>') + '</div></div>';

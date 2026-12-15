@@ -32,4 +32,6 @@ window.VT_EVENTS = [
   { id: 'jan-first', type: '기간', title: '1월 새해 수트 이벤트', sub: '새해 첫 수트', start: '2026-01-01', end: '2026-01-31', poster: { color: '#2f3a4a', month: 'JAN', tag: '새해 첫 수트' }, body: ['1월 새해 첫 수트 이벤트입니다.'] }
 ];
 /* 구글 시트로 관리할 때: 시트 ID를 넣으면 시트 내용이 먼저 쓰이고, 시트를 못 읽으면 위 목록을 씁니다. */
+/* 시안용 예시 안내 문구(목록·상세에 작게 표시). 실제 이벤트로 바꾸면 '' 로 비우면 사라집니다. */
+window.VT_EVENTS_NOTE = '※ 지금 보이는 이벤트는 시안 확인용 예시입니다. 실제 이벤트로 바꿔 드립니다.';
 window.VT_EVENTS_SHEET = '16FxKVXt5RVsFEYfA9Ncu2vkUGH9FzsuXP2qebpMPPCs'; /* 구글 시트 '바론테일러 이벤트 관리 (홈페이지 연결)' — 링크 공개 보기 */

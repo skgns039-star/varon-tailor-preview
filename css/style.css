@@ -682,3 +682,8 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ev-in{animation:evFade .3s ease both}@keyframes evFade{from{opacity:0}to{opacity:1}}}
 .ev-home:empty{min-height:calc(56vw + 60px)}
 @media (min-width:768px){.ev-home:empty{min-height:calc(27vw + 60px)}}
+/* 12/16 독립 검수 보정: 종료 카드는 포스터 글자를 흐리게 해 '종료된 이벤트'와 안 겹치게 · 시안 예시 안내 문구 */
+.ev-card.is-ended .ev-poster span{opacity:.12}
+.ev-end span,.ev-end{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ev-note{font-size:12px;color:#8a8a8a;margin:-6px 0 18px;line-height:1.6}
+.ev-body .ev-note{margin:26px 0 0}
