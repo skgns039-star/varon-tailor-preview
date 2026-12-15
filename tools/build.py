@@ -48,7 +48,7 @@ BR = "VARON TAILOR"; BR_KO = "바론테일러"
 KAKAO = "https://open.kakao.com/o/stYrOg2b"; INSTA = "https://www.instagram.com/varon_tailor/"; THREADS = "https://www.threads.net/@varon_tailor"
 STORES = [
     ("광주점", "Gwangju", "광주 동구 불로동 83-3 (광주웨딩거리 안 2층)", "062-225-7983"),
-    ("순천점", "Suncheon", "전남 순천시 왕지로 2, 1층 (배스킨라빈스 옆)", "061-722-7983"),
+    ("순천점", "Suncheon", "전남광주통합특별시 순천시 왕지로 2, 1층 (배스킨라빈스 옆)", "061-722-7983"),
 ]
 NEED = "[확인 필요]"
 
