@@ -619,3 +619,60 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .ceo-bio .cb-career li{display:contents}
 .ceo-bio .cb-career li span:first-child{font-variant-numeric:tabular-nums}
 @media (max-width:767px){.ceo-bio{margin-top:18px}.ceo-bio .cb-name,.ceo-bio .cb-lead,.ceo-bio .cb-career{font-size:14px;line-height:1.75}}
+
+/* 2026-12-16 고객 영상 2개(12/15 20:06·20:07, K261216-7d4e): 이벤트 — 메인 영어 문구 아래 이벤트 칸 · 목록(진행 중 위/종료 아래 회색) · 상세(?id=)
+   데이터 한 곳(data/events.js 또는 구글 시트) → js/events.js가 세 화면을 그림. 레퍼런스: 고객이 보낸 제이진옴므 화면(배너+캡션, 탭, '종료된 이벤트') */
+.ev-img{position:relative;overflow:hidden;background:#eee}
+.ev-img img{display:block;width:100%;height:100%;object-fit:cover}
+.ev-poster{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4ece0;text-align:center;font-family:"Cormorant Garamond",Georgia,serif}
+.ev-poster .seal{width:54px;height:30px;border:1.5px solid currentColor;border-radius:50%;margin-bottom:1.2em;opacity:.85}
+.ev-poster .m,.ev-poster .p{font-size:clamp(18px,2.4vw,40px);letter-spacing:.05em;line-height:1.15}
+.ev-poster .e{font-size:clamp(40px,6vw,100px);line-height:1}
+.ev-poster .tag{margin-top:.8em;background:#fff;color:#222;font-family:"Noto Sans KR",sans-serif;font-size:clamp(11px,1vw,16px);padding:.2em 1.2em;min-width:50%}
+.ev-home{background:#fff;padding:0 0 4vw}
+.ev-home[hidden]{display:none}
+.ev-home-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 14px;max-width:1600px;margin:0 auto}
+.ev-home-head h2{font-size:var(--fs-l);font-weight:500;letter-spacing:.02em}
+.ev-more{font-size:var(--fs);text-decoration:underline;text-underline-offset:3px}
+.ev-banner{position:relative;display:block;max-width:1600px;margin:0 auto 8px}
+.ev-banner .ev-img{aspect-ratio:2160/860}
+.ev-banner .ev-poster .seal{display:none}
+.ev-cap{position:absolute;right:0;bottom:0;left:0;padding:18px 20px;text-align:right;color:#fff;font-size:var(--fs);background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ev-wrap{padding-top:50px}
+.ev-list-head{text-align:center;margin-bottom:34px}
+.ev-list-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,2vw,32px);font-weight:500;letter-spacing:.03em;margin-bottom:20px}
+.ev-tabs{display:inline-flex;gap:6px}
+.ev-tabs button{border:1px solid #ddd;background:#fff;color:#555;font-size:var(--fs);padding:8px 16px;cursor:pointer}
+.ev-tabs button[aria-selected=true]{background:#000;border-color:#000;color:#fff}
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
+.ev-card{position:relative;display:block}
+.ev-card .ev-img{aspect-ratio:720/967}
+.ev-card .ev-text{padding:14px 0 0}
+.ev-card h3{font-size:var(--fs-l);font-weight:500;line-height:1.5}
+.ev-card p{font-size:var(--fs);color:#555;line-height:1.6}
+.ev-card .ev-date,.ev-read .ev-date{color:#999}
+.ev-card.is-ended .ev-img{filter:grayscale(1) brightness(.55)}
+.ev-end{position:absolute;left:0;right:0;top:0;aspect-ratio:720/967;display:flex;align-items:center;justify-content:center;color:#fff;font-size:var(--fs-l);font-weight:500;letter-spacing:.05em}
+.ev-card.is-ended .ev-text{opacity:.6}
+.ev-empty{text-align:center;padding:60px 0;color:#777;font-size:var(--fs)}
+.ev-read{max-width:860px;margin:50px auto 0;text-align:center}
+.ev-badge{font-size:var(--fs);color:#777;margin-bottom:8px}
+.ev-read h2{font-size:2rem;font-weight:500;line-height:1.35}
+.ev-read .ev-date{font-size:var(--fs);margin:10px 0 36px}
+.ev-body img,.ev-body .ev-img{display:block;width:100%;margin:0 auto 12px}
+.ev-body .ev-img.detail{aspect-ratio:720/967;max-width:560px}
+.ev-body p{font-size:var(--fs-m,var(--fs));line-height:1.8;margin:18px 0}
+.ev-nav{margin:40px 0}
+.ev-pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #000;padding:26px 0 60px;text-align:left;font-size:var(--fs)}
+.ev-pn a{max-width:48%}.ev-pn .nx{text-align:right;margin-left:auto}
+.ev-pn small{display:block;font-size:10px;color:#999;margin-bottom:4px}
+@media (max-width:1200px){.ev-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.ev-grid{grid-template-columns:1fr;gap:34px}.ev-banner .ev-img{aspect-ratio:1080/560}.ev-home-head{padding:0 16px 12px}.ev-cap{padding:14px 16px;font-size:12px}.ev-wrap{padding:30px 16px 0}.ev-read{padding:0 16px}.ev-read h2{font-size:1.5rem}.ev-tabs button{padding:7px 12px}}
+
+/* 12/16 로컬 화면 점검 뒤 보정: 상세 포스터 세로 정렬 유지 · 목록 제목이 머리글에 안 가리게 · PC 메인 배너 2열 */
+.ev-body .ev-img.ev-poster{display:flex}
+.ev-wrap{padding-top:150px}
+.ev-card.is-ended .ev-img{filter:grayscale(1) brightness(.42)}
+@media (min-width:768px){.ev-home{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:1600px;margin:0 auto;padding:0 20px 4vw}.ev-home-head{grid-column:1/-1;padding:0 0 14px}.ev-banner{margin:0}.ev-banner .ev-img{aspect-ratio:16/10}.ev-banner:only-of-type{grid-column:1/-1}.ev-banner:only-of-type .ev-img{aspect-ratio:2160/760}}
+@media (max-width:767px){.ev-wrap{padding-top:120px}}
+.ev-home-head{width:100%;box-sizing:border-box}.ev-banner .ev-img img{object-position:50% 22%}

@@ -124,7 +124,7 @@ def page(fname, title, body, main_cls="", extra_js=False, btt=True):
 {'<div class="back-to-top" data-m-totop><a class="line-btn" href="#">Back to top</a></div>' if btt else ""}
 </main>
 {footer()}
-<script src="vendor/lenis.min.js"></script>{vjs}<script src="motion/motion.js"></script><script src="js/main.js"></script>
+<script src="vendor/lenis.min.js"></script>{vjs}<script src="motion/motion.js"></script><script src="js/main.js"></script>{'<script src="data/events.js"></script><script src="js/events.js"></script>' if 'data-vt-events' in body else ''}
 </body></html>"""
     open(f"{SITE}/{fname}", "w").write(doc)
 
@@ -151,6 +151,7 @@ def build():
  <video class="m-pc-only" autoplay muted loop playsinline poster="{ppc}" {f'src="{vpc}"' if vpc else ''}></video>
  <video class="m-mo-only" autoplay muted loop playsinline poster="{pmo}" {f'src="{vmo}"' if vmo else ''}></video></figure></div></a></div>
 <div class="main-bnr-wrap header-white" data-m-header-white><a href="wedding.html" class="collection-band"><b>{BR} Collection</b><span>Tailored to the line of your shoulders, cut and finished by hand in our own workroom.<br>Made for the day you will remember.</span></a></div>
+<section class="ev-home" data-vt-events="home" aria-label="이벤트"></section>
 <div class="prd-slide-wrap" data-m-slider-wrap><div class="swiper" data-m-slider="free"><ul class="swiper-wrapper prdList-slide">{slides}</ul></div>
  <button class="nav prev" data-m-prev aria-label="이전">{ARROW_L}</button><button class="nav next" data-m-next aria-label="다음">{ARROW_R}</button></div>
 <div class="main-bnr-wrap row row-one header-white" data-m-header-white>{bnr_pair('shop-men.html')}</div>
@@ -275,18 +276,10 @@ def build():
          "<p style='text-align:center'>안녕하세요, 바론테일러입니다.</p><p style='text-align:center'>상담 때 가장 많이 받는 질문 가운데 하나를 알려 드립니다.</p><br><p style='text-align:center'>예식을 앞두고 체중을 조절하실 계획이라면</p><p style='text-align:center'>마지막 가봉 전까지 목표 체중에 맞춰 두시는 것이 좋습니다.</p><p style='text-align:center'>가봉 이후 체중이 크게 바뀌면 허리와 어깨선을 다시 잡아야 할 수 있습니다.</p><p style='text-align:center'>일정이 애매하다면 상담 때 편하게 말씀해 주세요. 가봉 날짜를 함께 조정해 드립니다.</p><br><p style='text-align:center'>운동으로 몸을 키우실 계획이라면 어깨와 가슴 품에 여유를 조금 더 두고 재단합니다.</p><p style='text-align:center'>반대로 체중을 줄이실 계획이라면 첫 가봉을 조금 늦게 잡는 편이 좋습니다.</p><p style='text-align:center'>어느 쪽이든 마지막 가봉에서 한 번 더 맞추기 때문에 너무 걱정하지 않으셔도 됩니다.</p><br><p style='text-align:center'>궁금한 점은 오픈채팅이나 매장 전화로 언제든 물어봐 주세요.</p>")
     read("review-read.html", "Review", "[Wedding] 웨딩거리 매장에서 맞춘 신랑 예복 후기", "26.11.28",
          f"<p>상견례 끝나고 바로 예약해서 광주점에 다녀왔어요. 치수를 생각보다 훨씬 많이 재셔서 놀랐습니다.</p>{img('review-01', '')}<p>가봉 때 한쪽 어깨가 조금 낮다고 하셔서 그 부분까지 맞춰 주셨어요.</p>{img('review-02', '')}<p>본식 날 사진을 받아 보니 재킷이 들뜨지 않고 깔끔하게 떨어져서 만족합니다.</p>{img('review-03', '')}", rating=True)
-    page("event-read.html", f"Event | {BR}", f"""<div class="layout-center"><div class="boardView" style="margin-top:50px"><div class="titleArea"><h2 class="big">겨울 예복 상담 이벤트</h2></div>
-<p class="date-hit">Hit : 128</p><div class="share">{''.join('<a></a>' for _ in range(7))}</div><div style="padding:60px 0;font-size:var(--fs)">겨울 예식을 준비하시는 분들을 위한 상담 이벤트 안내입니다. 자세한 내용 {NEED}</div>
-<a class="btn" data-m-btn href="event.html">LIST</a><p style="margin:50px 0 20px;font-size:var(--fs)">관리자에게만 댓글 작성 권한이 있습니다.</p><div style="border-top:1px solid #000;margin-top:30px;padding-top:40px;text-align:right;font-size:var(--fs)"><small style="font-size:10px">NEXT POST</small><br>가을 비즈니스 수트 이벤트</div></div></div>""")
+    # 12/16 client videos (K261216-7d4e): events are data-driven — data/events.js or the linked Google Sheet -> js/events.js draws home band, list, detail
+    page("event-read.html", f"Event | {BR}", '<div class="layout-center" data-vt-events="read"></div>')
 
-    posters = [("photo", None), ("#b88a2e", "NOV"), ("#7a2f2c", "DEC"), ("#7a5a43", "SEPT"), ("#5aa59a", "AUG"), ("#5aa59a", "AUG"), ("#2f3a4a", "JUL"), ("#8a8f7a", "JUN"), ("#b88a2e", "MAY"), ("#7a2f2c", "APR"), ("#5aa59a", "MAR"), ("#7a5a43", "FEB"), ("#2f3a4a", "JAN")]
-    tags = ["예복 상담 이벤트", "겨울 예복 패키지", "혼주 정장 패키지", "비즈니스 수트 패키지", "스냅 촬영 패키지", "얼리버드 코트", "여름 린넨 수트", "커플 예복 패키지", "봄 예복 패키지", "혼주 정장 패키지", "졸업 수트 패키지", "설 맞이 수트", "새해 첫 수트"]
-    titles = ["겨울 예복 상담 이벤트", "11월 한정 예복 이벤트", "12월 혼주 정장 이벤트", "9월 비즈니스 수트 이벤트 (종료)", "8월 스냅 촬영 이벤트 (종료)", "8월 얼리버드 코트 이벤트 (종료)", "7월 린넨 수트 이벤트 (종료)", "6월 커플 예복 이벤트 (종료)", "5월 봄 예복 이벤트 (종료)", "4월 혼주 정장 이벤트 (종료)", "3월 졸업 수트 이벤트 (종료)", "2월 설 맞이 이벤트 (종료)", "1월 새해 수트 이벤트 (종료)"]
-    ev = ""
-    for i, (c, m) in enumerate(posters):
-        inner = f'<div class="poster photo">{img("prd-02-front", "")}</div>' if c == "photo" else f'<div class="poster" style="background:{c}"><span class="seal"></span><span class="m">{m}</span><span class="p">PROMOTION</span><span class="e">EVENT</span><span class="tag">{tags[i]}</span></div>'
-        ev += f'<a class="collection-article" href="event-read.html">{inner}<div class="text-info"><h2>{titles[i]}</h2></div></a>'
-    page("event.html", f"Event | {BR}", f'<div class="article-wrap">{ev}</div>', "no-top")
+    page("event.html", f"Event | {BR}", '<div class="layout-center ev-wrap" data-vt-events="list"><noscript><p class="ev-empty">이벤트 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript></div>', "no-top")
 
     page("cart.html", f"Cart | {BR}", f"""<div class="layout-center"><div class="titleArea"><h2>Cart <span style="font-weight:300">(0)</span></h2></div>
 <div class="basket"><div class="basket-left"><p class="board-empty" style="padding:30px 0">장바구니가 비어 있습니다.</p></div><div class="basket-right"><a class="btn" data-m-btn>장바구니 비우기</a><a class="btn s-btn" data-m-btn>주문하기</a>
