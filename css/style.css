@@ -676,3 +676,9 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 @media (min-width:768px){.ev-home{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:1600px;margin:0 auto;padding:0 20px 4vw}.ev-home-head{grid-column:1/-1;padding:0 0 14px}.ev-banner{margin:0}.ev-banner .ev-img{aspect-ratio:16/10}.ev-banner:only-of-type{grid-column:1/-1}.ev-banner:only-of-type .ev-img{aspect-ratio:2160/760}}
 @media (max-width:767px){.ev-wrap{padding-top:120px}}
 .ev-home-head{width:100%;box-sizing:border-box}.ev-banner .ev-img img{object-position:50% 22%}
+/* 12/16 휴대폰 시험(n2j-mobile-check) '딱딱한 점프' 보정: 이벤트 칸·목록·탭 전환을 부드럽게 나타나게, 불러오는 동안 메인 이벤트 칸 자리 확보 */
+@keyframes evIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ev-in{animation:evIn .5s cubic-bezier(.22,.61,.36,1) both}
+@media (prefers-reduced-motion:reduce){.ev-in{animation:evFade .3s ease both}@keyframes evFade{from{opacity:0}to{opacity:1}}}
+.ev-home:empty{min-height:calc(56vw + 60px)}
+@media (min-width:768px){.ev-home:empty{min-height:calc(27vw + 60px)}}

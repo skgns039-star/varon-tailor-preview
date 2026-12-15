@@ -78,6 +78,7 @@
           return '<a class="ev-card' + (e.ended ? ' is-ended' : '') + '" href="' + href(e) + '">' + poster(e) + (e.ended ? '<span class="ev-end">종료된 이벤트</span>' : '') +
             '<div class="ev-text"><h3>' + esc(e.title) + '</h3>' + (e.sub ? '<p>' + esc(e.sub) + '</p>' : '') + '<p class="ev-date">' + esc(e.period) + '</p></div></a>'; }).join('') + '</div>'
           : '<p class="ev-empty">등록된 이벤트가 없습니다.</p>');
+      var g = el.querySelector('.ev-grid,.ev-empty'); if (g) g.classList.add('ev-in');
       el.querySelectorAll('.ev-tabs button').forEach(function (b) { b.onclick = function () { cur = b.getAttribute('data-t'); history.replaceState(null, '', cur === 'all' ? location.pathname : '#' + (cur === '상시' ? 'always' : 'period')); draw(); }; });
     }
     draw();
@@ -101,6 +102,6 @@
   if (!els.length) return;
   load(function (raw) {
     var all = order(raw.map(norm));
-    els.forEach(function (el) { el.setAttribute('data-src', src); var k = el.getAttribute('data-vt-events'); (k === 'home' ? home : k === 'list' ? list : read)(el, all); });
+    els.forEach(function (el) { el.setAttribute('data-src', src); var k = el.getAttribute('data-vt-events'); (k === 'home' ? home : k === 'list' ? list : read)(el, all); if (k !== 'list') el.classList.add('ev-in'); else { var h = el.querySelector('.ev-list-head'); if (h) h.classList.add('ev-in'); } });
   });
 })();
