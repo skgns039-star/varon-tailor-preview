@@ -1,0 +1,133 @@
+{
+ "note": "repo에는 tools/more_outfits.json 으로 복사. front/left = 05_final 관문 통과본(총괄확인.tsv 반영 뒤 --check rc 0). 저장소 반영은 총괄 확인 뒤.",
+ "looks": [
+  {
+   "key": "V10BK",
+   "line": "BOTH",
+   "name": "Black Three-piece Wedding Suit",
+   "title": "Black | Three-piece",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_black/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_black/05_final/left.png"
+  },
+  {
+   "key": "V10NV",
+   "line": "BOTH",
+   "name": "Navy Three-piece Wedding Suit",
+   "title": "Navy | Three-piece",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_navy/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_navy/05_final/left.png"
+  },
+  {
+   "key": "V10BR",
+   "line": "BOTH",
+   "name": "Brown Three-piece Wedding Suit",
+   "title": "Brown | Three-piece",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_brown/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/10_brown/05_final/left.png"
+  },
+  {
+   "key": "V05BK",
+   "line": "SUIT",
+   "name": "Black Three-piece Suit",
+   "title": "Black | Three-piece",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_black/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_black/05_final/left.png"
+  },
+  {
+   "key": "V05CH",
+   "line": "SUIT",
+   "name": "Charcoal Three-piece Suit with Brown Buttons",
+   "title": "Charcoal | Three-piece",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_charcoal/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_charcoal/05_final/left.png"
+  },
+  {
+   "key": "V05BR",
+   "line": "SUIT",
+   "name": "Dark Brown Three-piece Suit",
+   "title": "Dark Brown | Three-piece",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_brown/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/05_brown/05_final/left.png"
+  },
+  {
+   "key": "V06BK",
+   "line": "SUIT",
+   "name": "Black Three-piece Suit with Turn-ups",
+   "title": "Black | Three-piece · Turn-ups",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_black/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_black/05_final/left.png"
+  },
+  {
+   "key": "V06NV",
+   "line": "SUIT",
+   "name": "Navy Three-piece Suit with Turn-ups",
+   "title": "Navy | Three-piece · Turn-ups",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_navy/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_navy/05_final/left.png"
+  },
+  {
+   "key": "V06CH",
+   "line": "SUIT",
+   "name": "Charcoal Three-piece Suit with Turn-ups",
+   "title": "Charcoal | Three-piece · Turn-ups",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_charcoal/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/06_charcoal/05_final/left.png"
+  },
+  {
+   "key": "V11NV",
+   "line": "WEDDING",
+   "name": "Navy Stripe Three-piece Suit with Bow Tie",
+   "title": "Navy Stripe | Three-piece · Bow Tie",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_navy/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_navy/05_final/left.png"
+  },
+  {
+   "key": "V11CH",
+   "line": "WEDDING",
+   "name": "Charcoal Stripe Three-piece Suit with Bow Tie",
+   "title": "Charcoal Stripe | Three-piece · Bow Tie",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_charcoal/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_charcoal/05_final/left.png"
+  },
+  {
+   "key": "V11BR",
+   "line": "WEDDING",
+   "name": "Brown Stripe Three-piece Suit with Bow Tie",
+   "title": "Brown Stripe | Three-piece · Bow Tie",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_brown/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261207_varon_lookbook_colors/outfits/11_brown/05_final/left.png"
+  },
+  {
+   "key": "C1",
+   "line": "SUIT",
+   "name": "Navy Jacket and Waistcoat with Stone Grey Trousers",
+   "title": "Navy · Stone Grey | Jacket, Waistcoat and Trousers",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C1_navy_stone/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C1_navy_stone/05_final/left.png"
+  },
+  {
+   "key": "C2",
+   "line": "SUIT",
+   "name": "Taupe Brown Jacket and Waistcoat with Grey Trousers",
+   "title": "Taupe Brown · Grey | Jacket, Waistcoat and Trousers",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C2_brown_grey/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C2_brown_grey/05_final/left.png"
+  },
+  {
+   "key": "C3",
+   "line": "SUIT",
+   "name": "Stone Grey Jacket and Waistcoat with Navy Trousers",
+   "title": "Stone Grey · Navy | Jacket, Waistcoat and Trousers",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C3_stone_navy/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C3_stone_navy/05_final/left.png"
+  },
+  {
+   "key": "C4",
+   "line": "SUIT",
+   "name": "Charcoal Jacket and Waistcoat with Taupe Brown Trousers",
+   "title": "Charcoal · Taupe Brown | Jacket, Waistcoat and Trousers",
+   "front": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C4_charcoal_brown/05_final/front.png",
+   "left": "/Volumes/nj2trini_2/NJ2_AGENT/N2J_projects/image-gen-agent/projects/20261214_varon_more_outfits/outfits/C4_charcoal_brown/05_final/left.png"
+  }
+ ]
+}
