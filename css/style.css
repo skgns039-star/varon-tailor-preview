@@ -789,3 +789,12 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
  .cb-cols{grid-template-columns:1fr 1fr;column-gap:40px}
 }
 .ev-cap{word-break:keep-all;overflow-wrap:anywhere}
+/* 12/16 독립 검수(88점) 보정: 전화번호는 한 덩어리로(768 매장 예약·360 이용안내에서 '061-722-/7983' 끊김 → 예약 버튼 높이 어긋남도 해소),
+   태블릿 가로(1024×768)에서도 SUIT·MEN 세로 사진이 한 화면에, 글자 링크·목록 버튼·탭은 보이는 모양 그대로 누르는 칸만 44px 가까이 */
+.nb{white-space:nowrap}
+@media (min-width:768px) and (max-width:1200px){.main-bnr-wrap.row.row-one>a,.main-bnr-wrap.single>a{width:min(72%,calc((100svh - 80px)*.6665))}}
+@media (hover:none),(max-width:1200px){
+ .sc-list-text a,.ct-store a,.ct-wrap a:not(.btn),.menuCategory a,label[for=consent]{padding-block:14px;margin-block:-14px}
+ .lk-open{padding-block:12px;margin-block:-12px}
+ .ct-wrap .ct-map a{margin-top:-6px;margin-bottom:-14px}
+}
