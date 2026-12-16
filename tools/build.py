@@ -71,6 +71,7 @@ MENU = [
     # ("", "shop-women.html", "WOMEN LINE", []),  # 12/07 15:26 client: WOMEN LINE out of the menus (page file kept; the one women's look is in SUIT LINE)
     # ("", "archive.html", "ARCHIVE", []),  # 12/07 client: Archive removed from menus (page file kept)
     ("", "#none", "COMMUNITY", [("Review", "review.html"), ("Lookbook", "lookbook.html"), ("Instagram", INSTA), ("Reservation", KAKAO)]),
+    ("", "event.html", "EVENT", []),  # 12/16 owner (K261216-6d8f): "바론 이벤트페이지도 상단 메뉴에 넣어" — EVENT top menu, PC + mobile
     ("", "stores.html", "STORE", []),
 ]
 
