@@ -794,7 +794,14 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .nb{white-space:nowrap}
 @media (min-width:768px) and (max-width:1200px){.main-bnr-wrap.row.row-one>a,.main-bnr-wrap.single>a{width:min(72%,calc((100svh - 80px)*.6665))}}
 @media (hover:none),(max-width:1200px){
- .sc-list-text a,.ct-store a,.ct-wrap a:not(.btn),.menuCategory a,label[for=consent]{padding-block:14px;margin-block:-14px}
- .lk-open{padding-block:12px;margin-block:-12px}
+ .sc-list-text a,.ct-store a,.ct-wrap a:not(.btn),.menuCategory a,label[for=consent]{padding-block:12px;margin-block:-12px}
+ button.lk-open{padding-block:12px;margin-block:-12px}
  .ct-wrap .ct-map a{margin-top:-6px;margin-bottom:-14px}
+}
+/* 12/16 재검수(89점) 보정: 태블릿 두 칸 매장 예약 — 주소 줄 수가 달라도 RESERVATION 버튼 높이를 맞춤(주소 칸이 남는 높이를 채움) */
+@media (min-width:768px) and (max-width:1200px){
+ .cb-col{align-items:stretch}
+ .cb-card{display:flex;flex-direction:column}
+ .cb-body{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+ .cb-body>p:not(.cb-links){flex:1}
 }
