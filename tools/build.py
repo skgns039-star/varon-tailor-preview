@@ -277,7 +277,7 @@ def build():
     read("review-read.html", "Review", "[Wedding] 웨딩거리 매장에서 맞춘 신랑 예복 후기", "26.11.28",
          f"<p>상견례 끝나고 바로 예약해서 광주점에 다녀왔어요. 치수를 생각보다 훨씬 많이 재셔서 놀랐습니다.</p>{img('review-01', '')}<p>가봉 때 한쪽 어깨가 조금 낮다고 하셔서 그 부분까지 맞춰 주셨어요.</p>{img('review-02', '')}<p>본식 날 사진을 받아 보니 재킷이 들뜨지 않고 깔끔하게 떨어져서 만족합니다.</p>{img('review-03', '')}", rating=True)
     # 12/16 client videos (K261216-7d4e): events are data-driven — data/events.js or the linked Google Sheet -> js/events.js draws home band, list, detail
-    page("event-read.html", f"Event | {BR}", '<div class="layout-center" data-vt-events="read"></div>')
+    page("event-read.html", f"Event | {BR}", '<div class="layout-center ev-read-wrap" data-vt-events="read"></div>')
 
     page("event.html", f"Event | {BR}", '<div class="layout-center ev-wrap" data-vt-events="list"><noscript><p class="ev-empty">이벤트 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript></div>', "no-top")
 

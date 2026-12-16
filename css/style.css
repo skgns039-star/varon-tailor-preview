@@ -687,3 +687,70 @@ html.col-pop-open,html.col-pop-open body{overflow:hidden}
 .ev-end span,.ev-end{text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .ev-note{font-size:12px;color:#8a8a8a;margin:-6px 0 18px;line-height:1.6}
 .ev-body .ev-note{margin:26px 0 0}
+/* 12/16 대표님 '옴므처럼': 상세 = 폭 가득 포스터(사이트 사진 + 글자) → 상세사진·안내 → 다른 이벤트 카드 → LIST·이전/다음.
+   카드(목록·상세 공통)는 가로 사진 + 제목 + [한줄설명] + 기간/상시. 글자 잘림 방지: 줄바꿈 허용·폭 100% 고정 */
+.ev-read-wrap{max-width:none;margin:0;padding:0}
+.ev-read{max-width:none;margin:0;padding:0;text-align:left;overflow-wrap:anywhere;word-break:keep-all}
+.ev-read *{max-width:100%}
+.ev-photo img,.ev-hero>img,.ev-pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev-photo::after,.ev-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 35%,rgba(0,0,0,.62)),var(--pc,#2f3a4a);opacity:.62;mix-blend-mode:multiply}
+.ev-photo::after{opacity:.72}
+.ev-photo .ev-pt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.ev-photo .tag{text-shadow:none}
+.ev-card.is-ended .ev-photo .ev-pt{opacity:.12}
+/* 상세 포스터 */
+.ev-hero{position:relative;margin:0 auto;max-width:860px;aspect-ratio:4/5;overflow:hidden;background:#222;color:#f6f1e9;isolation:isolate}
+.ev-hero.is-img{aspect-ratio:auto;background:none}.ev-hero.is-img img{display:block;width:100%;height:auto}
+.ev-hero figcaption{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,5vw,48px);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.ev-hero .h-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.ev-hero .h-brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(13px,1.4vw,16px);letter-spacing:.42em;padding-left:.42em}
+.ev-hero .h-kicker{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,8.6vw,72px);line-height:1.02;letter-spacing:.02em}
+.ev-hero .h-mid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ev-hero .h-title{font-size:clamp(22px,5.6vw,40px);font-weight:500;line-height:1.3}
+.ev-hero .h-sub{font-size:clamp(13px,3.4vw,18px);opacity:.92;line-height:1.5}
+.ev-hero .h-bot{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px;border-top:1px solid rgba(246,241,233,.55);padding-top:14px}
+.ev-hero .h-type{font-size:12px;letter-spacing:.06em;opacity:.85}
+.ev-hero .h-date{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(18px,4.4vw,28px);line-height:1.2}
+.ev-hero .h-tag{font-size:clamp(13px,3.4vw,17px);background:#f6f1e9;color:#222;padding:4px 12px;margin-top:6px;text-shadow:none}
+.ev-hero .h-logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:11px;letter-spacing:.3em;opacity:.75;margin-top:10px}
+/* 상세사진·안내 */
+.ev-detail{max-width:860px;margin:0 auto}
+.ev-dimg{display:block;width:100%;height:auto}
+.ev-panel{display:grid;grid-template-columns:1fr 1fr;background:#f4f1ec}
+.ev-pimg{position:relative;margin:0;min-height:420px;overflow:hidden}
+.ev-info{padding:clamp(28px,5vw,56px) clamp(20px,4vw,44px);min-width:0}
+.ev-info .ev-badge{font-size:12px;letter-spacing:.06em;color:#7a6f63;margin:0 0 10px}
+.ev-info h2{font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.35;margin:0 0 10px}
+.ev-lead{font-family:"Cormorant Garamond",Georgia,"Noto Sans KR",serif;font-size:clamp(16px,1.6vw,19px);color:#333;line-height:1.55;margin:0 0 22px}
+.ev-facts{border-top:1px solid #000;margin:0 0 22px}
+.ev-facts div{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #d9d3ca;font-size:14px;line-height:1.5}
+.ev-facts dt{color:#7a6f63}.ev-facts dd{margin:0;min-width:0}
+.ev-p{font-size:15px;line-height:1.8;color:#222;margin:0 0 10px}
+.ev-detail>.ev-info{border-bottom:1px solid #e5e5e5}
+.ev-detail .ev-note{padding:0 20px;margin:18px 0 0;text-align:center}
+/* 다른 이벤트 + LIST·이전/다음 */
+.ev-others{max-width:1200px;margin:80px auto 0;padding:0 26px}
+.ev-oh{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,2vw,30px);font-weight:500;letter-spacing:.03em;text-align:center;margin:0 0 30px}
+.ev-card .ev-img,.ev-end{aspect-ratio:16/10}
+.ev-card .ev-text{padding:12px 0 0}
+.ev-card h3{font-size:15px;font-weight:500;line-height:1.45}
+.ev-card p{font-size:13px;line-height:1.55;color:#333}
+.ev-card .ev-date{color:#8a8a8a;font-size:12.5px}
+.ev-card .ev-poster .m,.ev-card .ev-poster .p{font-size:clamp(14px,1.5vw,22px)}
+.ev-card .ev-poster .e{font-size:clamp(34px,3.8vw,58px)}
+.ev-foot{max-width:860px;margin:50px auto 0;padding:0 26px;text-align:center}
+.ev-foot .ev-nav{margin:0 0 34px}
+.ev-foot .ev-pn{text-align:left}
+.ev-pn a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:767px){
+ .ev-read{padding:0}
+ .ev-hero{max-width:none}
+ .ev-panel{grid-template-columns:1fr}.ev-pimg{min-height:0;aspect-ratio:4/3}
+ .ev-others{margin-top:56px;padding:0 20px}
+ .ev-others .ev-grid{gap:30px}
+ .ev-foot{padding:0 20px}
+}
+.ev-card .ev-date,.ev-read .ev-card .ev-date{margin:3px 0 0}
+.ev-card p{margin:0}
+.ev-banner .ev-photo .tag{display:none}
+.ev-hero.is-img>img{position:static;display:block;width:100%;height:auto}.ev-hero.is-img::after{content:none}
