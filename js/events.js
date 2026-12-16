@@ -65,8 +65,9 @@
     var t = (e.title || '') + ' ' + (e.sub || ''), hit = [];
     POOL.forEach(function (r) { if (r[0].test(t)) hit.push([r[1], r[2]]); });
     var h = 0; String(e.id).split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
-    var l = hit.concat(SPARE.slice(h % SPARE.length), SPARE.slice(0, h % SPARE.length)).filter(function (x) { return x[0] !== skip; });
-    return { src: PH + l[0][0], pos: l[0][1] };
+    if (skip) hit = hit.filter(function (x) { return x[0] !== skip; });
+    var l = skip ? hit : hit.concat(SPARE.slice(h % SPARE.length), SPARE.slice(0, h % SPARE.length));
+    return l.length ? { src: PH + l[0][0], pos: l[0][1] } : null;
   }
   /* 대표사진이 사이트 사진(media/…)이면 그 위에 글자를 얹고, 고객이 올린 사진(드라이브 등)은 완성 포스터로 보고 그대로 */
   var isPoster = function (e) { return !!e.cover && !/^media\//.test(e.cover); };
@@ -129,7 +130,7 @@
       (e.body || []).map(function (p) { return '<p class="ev-p">' + esc(p) + '</p>'; }).join('') + '</div>';
     el.innerHTML = '<article class="ev-read">' + hero(e) +
       '<div class="ev-detail">' + imgs.map(function (s) { return '<img class="ev-dimg" src="' + esc(s) + '" alt="' + esc(e.title) + ' 안내" loading="lazy">'; }).join('') +
-      (imgs.length ? info : '<div class="ev-panel"><figure class="ev-pimg"><img src="' + esc(a2.src) + '" alt="" loading="lazy" style="object-position:' + a2.pos + '"></figure>' + info + '</div>') +
+      (imgs.length || !a2 ? info : '<div class="ev-panel"><figure class="ev-pimg"><img src="' + esc(a2.src) + '" alt="" loading="lazy" style="object-position:' + a2.pos + '"></figure>' + info + '</div>') +
       (window.VT_EVENTS_NOTE ? '<p class="ev-note">' + esc(window.VT_EVENTS_NOTE) + '</p>' : '') + '</div>' +
       (others.length ? '<section class="ev-others" aria-label="다른 이벤트"><h3 class="ev-oh">Other Events</h3><div class="ev-grid">' + others.map(card).join('') + '</div></section>' : '') +
       '<div class="ev-foot"><div class="ev-nav"><a class="btn" href="event.html">LIST</a></div><div class="ev-pn">' +
